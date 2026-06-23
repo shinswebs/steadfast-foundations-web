@@ -439,11 +439,15 @@ function Quote() {
             </div>
           </Fieldset>
 
+          {error && (
+            <p className="text-sm text-brick" role="alert">{error}</p>
+          )}
           <button
             type="submit"
-            className="w-full rounded-sm bg-brick px-6 py-4 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep md:w-auto md:px-12"
+            disabled={submitting}
+            className="w-full rounded-sm bg-brick px-6 py-4 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep disabled:opacity-60 md:w-auto md:px-12"
           >
-            Send Request
+            {submitting ? "Sending…" : "Send Request"}
           </button>
         </form>
       </div>
