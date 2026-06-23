@@ -1,29 +1,511 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import heroImg from "@/assets/hero.jpg";
+import driveway from "@/assets/project-driveway.jpg";
+import patio from "@/assets/project-patio.jpg";
+import wall from "@/assets/project-wall.jpg";
+import foundation from "@/assets/project-foundation.jpg";
+import stairs from "@/assets/project-stairs.jpg";
+import sidewalk from "@/assets/project-sidewalk.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Curran Concrete & Masonry Inc. — Three Generations of Craftsmanship" },
+      {
+        name: "description",
+        content:
+          "Family-owned concrete and masonry contractor specializing in driveways, patios, foundations, retaining walls, and custom stonework. Request a free estimate.",
+      },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const SERVICES = [
+  { name: "Driveways", desc: "Broom, stamped, and exposed aggregate finishes built to outlast the freeze-thaw." },
+  { name: "Patios", desc: "Outdoor living surfaces poured, stamped, or stone-laid to match your home." },
+  { name: "Sidewalks", desc: "Straight, clean pours with proper drainage and code-compliant access." },
+  { name: "Foundations", desc: "Footings, stem walls, and full basements engineered for the long haul." },
+  { name: "Slabs", desc: "Garage, shop, and equipment pads reinforced and finished to spec." },
+  { name: "Retaining Walls", desc: "Block, poured, and natural stone walls that hold the line for decades." },
+  { name: "Stairs & Steps", desc: "Front entries, stoops, and stairways formed with clean, even rise." },
+  { name: "Custom Masonry", desc: "Chimneys, veneer, fire features, and repairs by experienced hands." },
+];
+
+const PROJECTS = [
+  { src: driveway, title: "Residential Driveway", meta: "Broom finish · 2,400 sq ft" },
+  { src: patio, title: "Backyard Stone Patio", meta: "Hand-laid flagstone" },
+  { src: wall, title: "Tiered Retaining Wall", meta: "Natural limestone" },
+  { src: foundation, title: "New Home Foundation", meta: "Slab on grade · 1,800 sq ft" },
+  { src: stairs, title: "Front Entry Stairs", meta: "Exposed aggregate, stone risers" },
+  { src: sidewalk, title: "Neighborhood Walkway", meta: "Public works · 380 lf" },
+];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <div className="relative">
+      <Nav />
+      <Hero />
+      <Pillars />
+      <Services />
+      <Legacy />
+      <Projects />
+      <Quote />
+      <Footer />
+    </div>
+  );
+}
+
+function Nav() {
+  return (
+    <header className="relative z-10 border-b border-border/60 bg-background/80 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <a href="#top" className="flex items-baseline gap-3">
+          <span className="font-serif text-xl text-foreground">Curran</span>
+          <span className="text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
+            Concrete &amp; Masonry
+          </span>
+        </a>
+        <nav className="hidden items-center gap-8 text-sm text-ink-soft md:flex">
+          <a href="#services" className="hover:text-foreground">Services</a>
+          <a href="#legacy" className="hover:text-foreground">Our Story</a>
+          <a href="#projects" className="hover:text-foreground">Projects</a>
+          <a href="#quote" className="hover:text-foreground">Request Estimate</a>
+        </nav>
+        <a
+          href="tel:+15555555555"
+          className="hidden rounded-sm border border-ink px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-stone-50 sm:inline-block"
+        >
+          (555) 555-5555
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden border-b border-border">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-12 md:py-28">
+        <div className="md:col-span-7">
+          <div className="eyebrow mb-6">Established 1962 · Three Generations</div>
+          <h1 className="font-serif text-5xl leading-[1.05] text-foreground md:text-7xl">
+            Concrete and stone,
+            <br />
+            <span className="italic text-brick">built to outlast us.</span>
+          </h1>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft">
+            Curran Concrete &amp; Masonry has been pouring driveways, setting
+            foundations, and laying stone for the same neighborhoods for over
+            sixty years. Same family. Same standards. Honest pricing and work
+            you can stand on.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href="#quote"
+              className="inline-flex items-center justify-center rounded-sm bg-ink px-6 py-3 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep"
+            >
+              Request a Free Estimate
+            </a>
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center px-2 py-3 text-sm font-medium text-ink underline decoration-brick decoration-2 underline-offset-8 hover:text-brick"
+            >
+              See our work
+            </a>
+          </div>
+        </div>
+        <div className="relative md:col-span-5">
+          <div className="absolute -inset-3 -z-10 border border-border" aria-hidden />
+          <img
+            src={heroImg}
+            alt="Master mason hand-finishing freshly poured concrete with a steel trowel"
+            width={1600}
+            height={1100}
+            className="h-full w-full object-cover grayscale-[0.15]"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Pillars() {
+  const items = [
+    { k: "62", v: "Years in business" },
+    { k: "3", v: "Family generations" },
+    { k: "4,200+", v: "Projects completed" },
+    { k: "A+", v: "BBB rating · Fully insured" },
+  ];
+  return (
+    <section className="border-b border-border bg-stone-100/60">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y divide-border border-x border-border md:grid-cols-4 md:divide-y-0">
+        {items.map((i) => (
+          <div key={i.v} className="px-6 py-8 text-center">
+            <div className="font-serif text-3xl text-foreground md:text-4xl">{i.k}</div>
+            <div className="mt-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+              {i.v}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="border-b border-border">
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <div className="eyebrow mb-4">What We Do</div>
+            <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
+              Residential &amp; commercial concrete, end to end.
+            </h2>
+            <p className="mt-6 text-ink-soft">
+              We handle the form work, the pour, the finish, and the cleanup —
+              in-house, with our own crews. No middle men, no subcontracted
+              quality.
+            </p>
+          </div>
+          <ul className="grid gap-px bg-border md:col-span-8 md:grid-cols-2">
+            {SERVICES.map((s) => (
+              <li key={s.name} className="bg-background p-7">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="font-serif text-xl text-foreground">{s.name}</h3>
+                  <span className="text-xs text-brick">+</span>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{s.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Legacy() {
+  return (
+    <section id="legacy" className="border-b border-border bg-stone-100/60">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <div className="eyebrow mb-4">Our Story</div>
+          <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
+            One family.
+            <br />
+            <span className="italic text-brick">Three generations.</span>
+          </h2>
+        </div>
+        <div className="space-y-5 text-ink-soft md:col-span-7">
+          <p>
+            In 1962, Patrick Curran poured his first driveway out of a single
+            mixer truck and a hand float. He believed the only way to build a
+            business was the same way you build a foundation — square, level,
+            and honest.
+          </p>
+          <p>
+            His son took over in 1989. His grandsons run the crews today. The
+            tools have changed; the standard hasn't. We still measure twice. We
+            still call before we start. We still come back if something isn't
+            right.
+          </p>
+          <p>
+            Most of our work comes from neighbors who watched us pour their
+            parents' driveway thirty years ago. We don't take that lightly.
+          </p>
+          <div className="hairline mt-10 pt-6">
+            <p className="font-serif text-lg italic text-foreground">
+              "We pour it like our name is going to be on it. Because it is."
+            </p>
+            <p className="mt-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+              — Tom Curran, Owner
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="border-b border-border">
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mb-12 flex items-end justify-between gap-6">
+          <div>
+            <div className="eyebrow mb-4">Recent Work</div>
+            <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
+              A few jobs we're proud of.
+            </h2>
+          </div>
+          <a
+            href="#quote"
+            className="hidden whitespace-nowrap text-sm text-ink underline decoration-brick decoration-2 underline-offset-8 hover:text-brick md:inline-block"
+          >
+            Start your project →
+          </a>
+        </div>
+
+        <div className="grid gap-px bg-border md:grid-cols-3">
+          {PROJECTS.map((p) => (
+            <figure key={p.title} className="group bg-background">
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <img
+                  src={p.src}
+                  alt={p.title}
+                  loading="lazy"
+                  width={1200}
+                  height={900}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <figcaption className="flex items-baseline justify-between p-5">
+                <span className="font-serif text-lg text-foreground">{p.title}</span>
+                <span className="text-xs text-muted-foreground">{p.meta}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const PROJECT_TYPES = [
+  "Driveway",
+  "Patio",
+  "Sidewalk",
+  "Foundation",
+  "Slab",
+  "Retaining Wall",
+  "Stairs",
+  "Other",
+];
+
+function Quote() {
+  const [sent, setSent] = useState(false);
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSent(true);
+  }
+
+  if (sent) {
+    return (
+      <section id="quote" className="border-b border-border bg-ink text-stone-50">
+        <div className="mx-auto max-w-2xl px-6 py-32 text-center">
+          <div className="eyebrow mb-4 text-brick">Request Received</div>
+          <h2 className="font-serif text-4xl md:text-5xl">Thank you.</h2>
+          <p className="mt-6 text-stone-200">
+            We've got your request. A Curran will call you within one business
+            day to talk through the project and set a time to come out.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="quote" className="border-b border-border bg-ink text-stone-50">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <div className="eyebrow mb-4 text-brick">Free Estimate</div>
+          <h2 className="font-serif text-4xl leading-tight md:text-5xl">
+            Tell us about
+            <br />
+            your project.
+          </h2>
+          <p className="mt-6 text-stone-200/90">
+            Fill out what you can. We'll follow up within one business day to
+            schedule a site visit. No pressure, no hard sell.
+          </p>
+          <dl className="hairline mt-10 space-y-4 border-stone-200/20 pt-8 text-sm">
+            <div>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Call</dt>
+              <dd className="mt-1 font-serif text-xl">(555) 555-5555</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Email</dt>
+              <dd className="mt-1">estimates@curranconcrete.com</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Hours</dt>
+              <dd className="mt-1">Mon – Fri · 7am – 5pm</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form onSubmit={onSubmit} className="space-y-10 md:col-span-8">
+          <Fieldset legend="Contact Information">
+            <div className="grid gap-5 md:grid-cols-2">
+              <Field label="Full Name" name="name" required />
+              <Field label="Phone Number" name="phone" type="tel" required />
+              <div className="md:col-span-2">
+                <Field label="Email Address" name="email" type="email" required />
+              </div>
+            </div>
+          </Fieldset>
+
+          <Fieldset legend="Project Information">
+            <Field label="Property Address" name="address" required />
+            <div className="mt-5">
+              <Label>Type of Project</Label>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {PROJECT_TYPES.map((t) => (
+                  <label key={t} className="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="projectType"
+                      value={t}
+                      className="peer sr-only"
+                      required
+                    />
+                    <span className="inline-block rounded-sm border border-stone-200/30 px-4 py-2 text-sm text-stone-100 transition-colors hover:border-brick peer-checked:border-brick peer-checked:bg-brick peer-checked:text-stone-50">
+                      {t}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </Fieldset>
+
+          <Fieldset legend="Project Details">
+            <Label htmlFor="desc">Briefly describe your project</Label>
+            <textarea
+              id="desc"
+              name="description"
+              rows={4}
+              required
+              className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200/40 focus:border-brick"
+              placeholder="Size, condition, access, anything that helps us understand what you need…"
+            />
+            <div className="mt-5">
+              <Label>Work Type</Label>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {["New Installation", "Replacement", "Repair"].map((t) => (
+                  <Radio key={t} name="workType" value={t} />
+                ))}
+              </div>
+            </div>
+          </Fieldset>
+
+          <Fieldset legend="Timeline">
+            <Label>How soon would you like the work completed?</Label>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {["ASAP", "Within 30 days", "1–3 months", "Just researching"].map((t) => (
+                <Radio key={t} name="timeline" value={t} />
+              ))}
+            </div>
+          </Fieldset>
+
+          <Fieldset legend="Budget">
+            <Label>Estimated project budget</Label>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {["Under $5,000", "$5,000 – $10,000", "$10,000 – $25,000", "$25,000+"].map((t) => (
+                <Radio key={t} name="budget" value={t} />
+              ))}
+            </div>
+          </Fieldset>
+
+          <Fieldset legend="Preferred Contact Method">
+            <div className="flex flex-wrap gap-2">
+              {["Phone", "Text", "Email"].map((t) => (
+                <Radio key={t} name="contactMethod" value={t} />
+              ))}
+            </div>
+          </Fieldset>
+
+          <button
+            type="submit"
+            className="w-full rounded-sm bg-brick px-6 py-4 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep md:w-auto md:px-12"
+          >
+            Send Request
+          </button>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Fieldset({ legend, children }: { legend: string; children: React.ReactNode }) {
+  return (
+    <fieldset className="border-t border-stone-200/20 pt-8">
+      <legend className="-mt-[1.6rem] bg-ink pr-4 font-serif text-xl text-stone-50">
+        {legend}
+      </legend>
+      {children}
+    </fieldset>
+  );
+}
+
+function Label({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
+  return (
+    <label htmlFor={htmlFor} className="text-xs uppercase tracking-[0.15em] text-stone-200/70">
+      {children}
+    </label>
+  );
+}
+
+function Field({
+  label,
+  name,
+  type = "text",
+  required,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+}) {
+  return (
+    <div>
+      <Label htmlFor={name}>{label}</Label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        required={required}
+        className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200/40 focus:border-brick"
       />
     </div>
+  );
+}
+
+function Radio({ name, value }: { name: string; value: string }) {
+  return (
+    <label className="cursor-pointer">
+      <input type="radio" name={name} value={value} className="peer sr-only" required />
+      <span className="inline-block rounded-sm border border-stone-200/30 px-4 py-2 text-sm text-stone-100 transition-colors hover:border-brick peer-checked:border-brick peer-checked:bg-brick peer-checked:text-stone-50">
+        {value}
+      </span>
+    </label>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-background">
+      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-3">
+        <div>
+          <div className="font-serif text-lg text-foreground">Curran Concrete &amp; Masonry Inc.</div>
+          <div className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            Est. 1962 · Family Owned
+          </div>
+        </div>
+        <div className="text-sm text-ink-soft">
+          <div>(555) 555-5555</div>
+          <div>estimates@curranconcrete.com</div>
+        </div>
+        <div className="text-sm text-ink-soft md:text-right">
+          Licensed · Bonded · Fully Insured
+          <div className="mt-1 text-xs text-muted-foreground">
+            © {new Date().getFullYear()} Curran Concrete &amp; Masonry, Inc.
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
