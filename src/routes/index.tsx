@@ -98,11 +98,13 @@ function Hero() {
             <span className="italic text-brick">built to outlast us.</span>
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Curran Concrete &amp; Masonry has been pouring driveways, setting
-            foundations, and laying stone for the same neighborhoods for over
-            sixty years. Same family. Same standards. Honest pricing and work
-            you can stand on.
+            Based in Mono, Ontario and serving Orangeville, Caledon, Shelburne,
+            Dufferin County and the surrounding areas, Curran Concrete &amp;
+            Masonry has been pouring driveways, setting foundations, and laying
+            stone for the same neighborhoods for over sixty years. Same family.
+            Same standards. Honest pricing and work you can stand on.
           </p>
+
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#quote"
