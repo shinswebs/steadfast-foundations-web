@@ -515,16 +515,29 @@ function Radio({ name, value }: { name: string; value: string }) {
 function Footer() {
   return (
     <footer className="bg-background">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-4">
         <div>
           <div className="font-serif text-lg text-foreground">Curran Concrete &amp; Masonry Inc.</div>
           <div className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">
             Est. 1962 · Family Owned
           </div>
         </div>
+        <address className="text-sm not-italic text-ink-soft">
+          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            Visit / Mail
+          </div>
+          <div className="mt-2">247444 5 Sideroad</div>
+          <div>Mono, Ontario L9W 6K8</div>
+        </address>
         <div className="text-sm text-ink-soft">
-          <div>(519) 943-4565</div>
+          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            Contact
+          </div>
+          <div className="mt-2">(519) 943-4565</div>
           <div>estimates@curranconcrete.com</div>
+          <div className="mt-3 text-xs text-muted-foreground">
+            Serving Mono, Orangeville, Caledon, Shelburne &amp; surrounding areas
+          </div>
         </div>
         <div className="text-sm text-ink-soft md:text-right">
           Licensed · Bonded · Fully Insured
@@ -536,3 +549,4 @@ function Footer() {
     </footer>
   );
 }
+
