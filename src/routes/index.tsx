@@ -11,7 +11,7 @@ import sidewalk from "@/assets/project-sidewalk.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Curran Concrete & Masonry Inc. — Three Generations of Craftsmanship" },
+      { title: "Curran Concrete & Masonry Inc. — Second Generation Craftsmanship" },
       {
         name: "description",
         content:
@@ -74,10 +74,10 @@ function Nav() {
           <a href="#quote" className="hover:text-foreground">Request Estimate</a>
         </nav>
         <a
-          href="tel:+15555555555"
+          href="tel:+15199434565"
           className="hidden rounded-sm border border-ink px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-stone-50 sm:inline-block"
         >
-          (555) 555-5555
+          (519) 943-4565
         </a>
       </div>
     </header>
@@ -89,7 +89,7 @@ function Hero() {
     <section id="top" className="relative overflow-hidden border-b border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-7">
-          <div className="eyebrow mb-6">Established 1962 · Three Generations</div>
+          <div className="eyebrow mb-6">Established 1962 · Second Generation</div>
           <h1 className="font-serif text-5xl leading-[1.05] text-foreground md:text-7xl">
             Concrete and stone,
             <br />
@@ -134,7 +134,7 @@ function Hero() {
 function Pillars() {
   const items = [
     { k: "62", v: "Years in business" },
-    { k: "3", v: "Family generations" },
+    { k: "2nd", v: "Family generation" },
     { k: "4,200+", v: "Projects completed" },
     { k: "A+", v: "BBB rating · Fully insured" },
   ];
@@ -196,7 +196,7 @@ function Legacy() {
           <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
             One family.
             <br />
-            <span className="italic text-brick">Three generations.</span>
+            <span className="italic text-brick">Second generation.</span>
           </h2>
         </div>
         <div className="space-y-5 text-ink-soft md:col-span-7">
@@ -325,7 +325,7 @@ function Quote() {
           <dl className="hairline mt-10 space-y-4 border-stone-200/20 pt-8 text-sm">
             <div>
               <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Call</dt>
-              <dd className="mt-1 font-serif text-xl">(555) 555-5555</dd>
+              <dd className="mt-1 font-serif text-xl">(519) 943-4565</dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Email</dt>
@@ -401,14 +401,8 @@ function Quote() {
             </div>
           </Fieldset>
 
-          <Fieldset legend="Budget">
-            <Label>Estimated project budget</Label>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {["Under $5,000", "$5,000 – $10,000", "$10,000 – $25,000", "$25,000+"].map((t) => (
-                <Radio key={t} name="budget" value={t} />
-              ))}
-            </div>
-          </Fieldset>
+
+
 
           <Fieldset legend="Preferred Contact Method">
             <div className="flex flex-wrap gap-2">
@@ -496,7 +490,7 @@ function Footer() {
           </div>
         </div>
         <div className="text-sm text-ink-soft">
-          <div>(555) 555-5555</div>
+          <div>(519) 943-4565</div>
           <div>estimates@curranconcrete.com</div>
         </div>
         <div className="text-sm text-ink-soft md:text-right">
