@@ -98,11 +98,13 @@ function Hero() {
             <span className="italic text-brick">built to outlast us.</span>
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Curran Concrete &amp; Masonry has been pouring driveways, setting
-            foundations, and laying stone for the same neighborhoods for over
-            sixty years. Same family. Same standards. Honest pricing and work
-            you can stand on.
+            Based in Mono, Ontario and serving Orangeville, Caledon, Shelburne,
+            Dufferin County and the surrounding areas, Curran Concrete &amp;
+            Masonry has been pouring driveways, setting foundations, and laying
+            stone for the same neighborhoods for over sixty years. Same family.
+            Same standards. Honest pricing and work you can stand on.
           </p>
+
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#quote"
@@ -513,16 +515,29 @@ function Radio({ name, value }: { name: string; value: string }) {
 function Footer() {
   return (
     <footer className="bg-background">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-4">
         <div>
           <div className="font-serif text-lg text-foreground">Curran Concrete &amp; Masonry Inc.</div>
           <div className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">
             Est. 1962 · Family Owned
           </div>
         </div>
+        <address className="text-sm not-italic text-ink-soft">
+          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            Visit / Mail
+          </div>
+          <div className="mt-2">247444 5 Sideroad</div>
+          <div>Mono, Ontario L9W 6K8</div>
+        </address>
         <div className="text-sm text-ink-soft">
-          <div>(519) 943-4565</div>
+          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            Contact
+          </div>
+          <div className="mt-2">(519) 943-4565</div>
           <div>estimates@curranconcrete.com</div>
+          <div className="mt-3 text-xs text-muted-foreground">
+            Serving Mono, Orangeville, Caledon, Shelburne &amp; surrounding areas
+          </div>
         </div>
         <div className="text-sm text-ink-soft md:text-right">
           Licensed · Bonded · Fully Insured
@@ -534,3 +549,4 @@ function Footer() {
     </footer>
   );
 }
+
