@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
+import { submitQuote } from "@/lib/quote-submit.functions";
 import heroImg from "@/assets/hero.jpg";
 import driveway from "@/assets/project-driveway.jpg";
 import patio from "@/assets/project-patio.jpg";
@@ -287,10 +289,35 @@ const PROJECT_TYPES = [
 
 function Quote() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = useServerFn(submitQuote);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSent(true);
+    setError(null);
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      phone: String(fd.get("phone") ?? ""),
+      address: String(fd.get("address") ?? ""),
+      projectType: String(fd.get("projectType") ?? ""),
+      workType: String(fd.get("workType") ?? ""),
+      timeline: String(fd.get("timeline") ?? ""),
+      contactMethod: String(fd.get("contactMethod") ?? ""),
+      description: String(fd.get("description") ?? ""),
+    };
+    setSubmitting(true);
+    try {
+      await submit({ data: payload });
+      setSent(true);
+    } catch (err) {
+      console.error(err);
+      setError("Something went wrong. Please call (519) 943-4565.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (sent) {
@@ -412,11 +439,15 @@ function Quote() {
             </div>
           </Fieldset>
 
+          {error && (
+            <p className="text-sm text-brick" role="alert">{error}</p>
+          )}
           <button
             type="submit"
-            className="w-full rounded-sm bg-brick px-6 py-4 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep md:w-auto md:px-12"
+            disabled={submitting}
+            className="w-full rounded-sm bg-brick px-6 py-4 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep disabled:opacity-60 md:w-auto md:px-12"
           >
-            Send Request
+            {submitting ? "Sending…" : "Send Request"}
           </button>
         </form>
       </div>
