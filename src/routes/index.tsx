@@ -207,10 +207,9 @@ function Legacy() {
             and honest.
           </p>
           <p>
-            His son took over in 1989. His grandsons run the crews today. The
-            tools have changed; the standard hasn't. We still measure twice. We
-            still call before we start. We still come back if something isn't
-            right.
+            His son took over the business and runs the crews today. The tools
+            have changed; the standard hasn't. We still measure twice. We still
+            call before we start. We still come back if something isn't right.
           </p>
           <p>
             Most of our work comes from neighbors who watched us pour their
