@@ -83,6 +83,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Family-owned concrete and masonry contractor. Three generations of driveways, patios, foundations, and stonework built to last.",
       },
+      { property: "og:title", content: "Curran Concrete & Masonry Inc." },
+      { name: "twitter:title", content: "Curran Concrete & Masonry Inc." },
+      { name: "description", content: "Family-owned and trusted concrete experts serving Mono, Ontario & surrounding areas. Quality driveways, patios, and foundations built to last." },
+      { property: "og:description", content: "Family-owned and trusted concrete experts serving Mono, Ontario & surrounding areas. Quality driveways, patios, and foundations built to last." },
+      { name: "twitter:description", content: "Family-owned and trusted concrete experts serving Mono, Ontario & surrounding areas. Quality driveways, patios, and foundations built to last." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/vMz4ES67iSccA6mxm0NkEqbs2gs2/social-images/social-1782250024232-curran-logo-facebook.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/vMz4ES67iSccA6mxm0NkEqbs2gs2/social-images/social-1782250024232-curran-logo-facebook.webp" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
