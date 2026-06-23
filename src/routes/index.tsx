@@ -287,10 +287,35 @@ const PROJECT_TYPES = [
 
 function Quote() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = useServerFn(submitQuote);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSent(true);
+    setError(null);
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      phone: String(fd.get("phone") ?? ""),
+      address: String(fd.get("address") ?? ""),
+      projectType: String(fd.get("projectType") ?? ""),
+      workType: String(fd.get("workType") ?? ""),
+      timeline: String(fd.get("timeline") ?? ""),
+      contactMethod: String(fd.get("contactMethod") ?? ""),
+      description: String(fd.get("description") ?? ""),
+    };
+    setSubmitting(true);
+    try {
+      await submit({ data: payload });
+      setSent(true);
+    } catch (err) {
+      console.error(err);
+      setError("Something went wrong. Please call (519) 943-4565.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (sent) {
