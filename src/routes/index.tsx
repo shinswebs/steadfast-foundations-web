@@ -201,26 +201,27 @@ function Legacy() {
         </div>
         <div className="space-y-5 text-ink-soft md:col-span-7">
           <p>
-            In 1962, Patrick Curran poured his first driveway out of a single
+            In 1962, Howard Curran poured his first driveway out of a single
             mixer truck and a hand float. He believed the only way to build a
             business was the same way you build a foundation — square, level,
             and honest.
           </p>
           <p>
-            His son took over the business and runs the crews today. The tools
-            have changed; the standard hasn't. We still measure twice. We still
-            call before we start. We still come back if something isn't right.
+            His son, Matt Curran, owns the company today and still runs the
+            crews himself. The tools have changed; the standard hasn't. We
+            still measure twice. We still call before we start. We still come
+            back if something isn't right.
           </p>
           <p>
-            Most of our work comes from neighbors who watched us pour their
-            parents' driveway thirty years ago. We don't take that lightly.
+            Most of our work comes from neighbors who watched Howard pour
+            their parents' driveway decades ago. We don't take that lightly.
           </p>
           <div className="hairline mt-10 pt-6">
             <p className="font-serif text-lg italic text-foreground">
               "We pour it like our name is going to be on it. Because it is."
             </p>
             <p className="mt-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-              — Tom Curran, Owner
+              — Matt Curran, Owner
             </p>
           </div>
         </div>
