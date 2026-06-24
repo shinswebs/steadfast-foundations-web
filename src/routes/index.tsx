@@ -205,23 +205,24 @@ function Legacy() {
         </div>
         <div className="space-y-5 text-ink-soft md:col-span-7">
           <p>
-            Howard Curran started out in 1988, laying brick and stone and
-            learning the trade one course at a time. Down the line, he
-            transitioned into working mainly with concrete — building Curran
-            Concrete & Masonry on a simple belief: the only way to build a
-            business is the same way you build a foundation — square, level,
-            and honest.
+            It started in 1988, when Howard Curran founded J&M Masonry Inc. —
+            laying brick and stone and, down the line, transitioning into
+            mainly concrete. He built his name on a simple belief: the only
+            way to build a business is the same way you build a foundation —
+            square, level, and honest.
           </p>
           <p>
-            His son, Matt Curran, grew up on those job sites and is now
-            continuing the legacy as a second-generation concrete man — running
-            his own crews under the Curran name. The tools have changed; the
-            standard hasn't. We still measure twice. We still call before we
-            start. We still come back if something isn't right.
+            His son, Matt Curran, grew up on those job sites. Rather than join
+            J&M, Matt set out to carry the family trade forward under his own
+            name, founding Curran Concrete & Masonry Inc. With over a decade
+            of hands-on experience, he's continuing his father's legacy as a
+            second-generation concrete and masonry craftsman — running his own
+            crews, on his own jobs, to the same standard he was raised on.
           </p>
           <p>
-            Most of our work comes from neighbors who watched Howard pour
-            their parents' driveway decades ago. We don't take that lightly.
+            The tools have changed; the standard hasn't. We still measure
+            twice. We still call before we start. We still come back if
+            something isn't right.
           </p>
           <div className="hairline mt-10 pt-6">
             <p className="font-serif text-lg italic text-foreground">
