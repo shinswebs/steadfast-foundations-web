@@ -31,7 +31,11 @@ const SERVICES = [
   { name: "Shop Floors", desc: "Reinforced slabs for shops, garages, and equipment bays — finished to spec and ready for hard use." },
   { name: "Custom Masonry", desc: "Brick, block, stone veneer, chimneys, and fire features by experienced hands." },
   { name: "Retaining Walls", desc: "Block, poured, and natural stone walls that hold the line for decades." },
+  { name: "Excavation", desc: "Site prep, digging footings, and trenching done clean and to grade — ready for the next trade." },
+  { name: "Grading", desc: "Rough and finish grading that drains water away from the build and sets up a solid base." },
+  { name: "Layout & Shooting Grades", desc: "String lines, batter boards, and laser-shot elevations so every pour lands square, level, and on target." },
 ];
+
 
 
 const PROJECTS = [
