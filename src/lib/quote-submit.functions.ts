@@ -107,10 +107,12 @@ export const submitQuote = createServerFn({ method: "POST" })
           status: "pending",
         });
 
+        const rawSubject: unknown = quoteConfirmationTemplate.subject;
         const subject =
-          typeof quoteConfirmationTemplate.subject === "function"
-            ? quoteConfirmationTemplate.subject(templateData)
-            : quoteConfirmationTemplate.subject;
+          typeof rawSubject === "function"
+            ? (rawSubject as (d: Record<string, unknown>) => string)(templateData)
+            : (rawSubject as string);
+
 
         const { error: enqueueError } = await supabase.rpc("enqueue_email", {
           queue_name: "transactional_emails",
