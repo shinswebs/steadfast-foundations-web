@@ -17,4 +17,6 @@ export interface TemplateEntry {
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'quote-confirmation': quoteConfirmation,
+  'quote-notification': quoteNotification,
 }
+
