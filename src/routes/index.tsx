@@ -282,15 +282,15 @@ function Projects() {
 }
 
 const PROJECT_TYPES = [
-  "Driveway",
-  "Patio",
-  "Sidewalk",
-  "Foundation",
-  "Slab",
+  "Gate Posts",
+  "Concrete Foundation",
+  "Flatwork (driveway, patio, sidewalk)",
+  "Shop Floor",
+  "Custom Masonry",
   "Retaining Wall",
-  "Stairs",
   "Other",
 ];
+
 
 function Quote() {
   const [sent, setSent] = useState(false);
