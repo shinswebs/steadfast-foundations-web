@@ -135,7 +135,7 @@ function Hero() {
           <div className="absolute -inset-3 -z-10 border border-border" aria-hidden />
           <img
             src={heroImg}
-            alt="Master mason hand-finishing freshly poured concrete with a steel trowel"
+            alt="Custom natural stone gable with arched window on a Curran-built home"
             width={1600}
             height={1100}
             className="h-full w-full object-cover grayscale-[0.15]"
