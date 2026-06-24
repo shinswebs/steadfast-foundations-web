@@ -91,7 +91,7 @@ function Hero() {
     <section id="top" className="relative overflow-hidden border-b border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-7">
-          <div className="eyebrow mb-6">Established 1962 · Second Generation</div>
+          <div className="eyebrow mb-6">Established 1988 · Second Generation</div>
           <h1 className="font-serif text-5xl leading-[1.05] text-foreground md:text-7xl">
             Concrete and stone,
             <br />
@@ -205,16 +205,17 @@ function Legacy() {
         </div>
         <div className="space-y-5 text-ink-soft md:col-span-7">
           <p>
-            In 1962, Howard Curran poured his first driveway out of a single
+            In 1988, Howard Curran poured his first driveway out of a single
             mixer truck and a hand float. He believed the only way to build a
             business was the same way you build a foundation — square, level,
             and honest.
           </p>
           <p>
-            His son, Matt Curran, owns the company today and still runs the
-            crews himself. The tools have changed; the standard hasn't. We
-            still measure twice. We still call before we start. We still come
-            back if something isn't right.
+            His son, Matt Curran, grew up on those job sites and is now
+            continuing the legacy as a second-generation concrete man — running
+            his own crews under the Curran name. The tools have changed; the
+            standard hasn't. We still measure twice. We still call before we
+            start. We still come back if something isn't right.
           </p>
           <p>
             Most of our work comes from neighbors who watched Howard pour
@@ -519,7 +520,7 @@ function Footer() {
         <div>
           <div className="font-serif text-lg text-foreground">Curran Concrete &amp; Masonry Inc.</div>
           <div className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">
-            Est. 1962 · Family Owned
+            Est. 1988 · Family Owned
           </div>
         </div>
         <address className="text-sm not-italic text-ink-soft">
