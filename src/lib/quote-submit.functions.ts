@@ -7,11 +7,8 @@ import { z } from "zod";
 import QuoteConfirmationEmail, {
   template as quoteConfirmationTemplate,
 } from "./email-templates/quote-confirmation";
-import QuoteNotificationEmail, {
-  template as quoteNotificationTemplate,
-} from "./email-templates/quote-notification";
 
-const INTERNAL_NOTIFY_EMAIL = "hello@curranconcrete.com";
+
 
 
 const SITE_NAME = "Curran Concrete & Masonry";
