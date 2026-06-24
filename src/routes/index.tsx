@@ -3,12 +3,17 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { submitQuote } from "@/lib/quote-submit.functions";
 import heroImg from "@/assets/hero.jpg";
-import driveway from "@/assets/project-driveway.jpg";
+import drivewayAsset from "@/assets/curran-driveway-broom.jpg.asset.json";
 import patio from "@/assets/project-patio.jpg";
-import wall from "@/assets/project-wall.jpg";
-import foundation from "@/assets/project-foundation.jpg";
-import stairs from "@/assets/project-stairs.jpg";
+import pillarAsset from "@/assets/curran-stone-pillar.jpg.asset.json";
+import foundationAsset from "@/assets/curran-foundation-walls.jpg.asset.json";
+import footingsAsset from "@/assets/curran-foundation-pump.jpg.asset.json";
 import sidewalk from "@/assets/project-sidewalk.jpg";
+
+const driveway = drivewayAsset.url;
+const wall = pillarAsset.url;
+const foundation = foundationAsset.url;
+const stairs = footingsAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,11 +44,11 @@ const SERVICES = [
 
 
 const PROJECTS = [
-  { src: driveway, title: "Residential Driveway", meta: "Broom finish · 2,400 sq ft" },
+  { src: driveway, title: "Shop Slab & Driveway", meta: "Broom finish · pump placement" },
   { src: patio, title: "Backyard Stone Patio", meta: "Hand-laid flagstone" },
-  { src: wall, title: "Tiered Retaining Wall", meta: "Natural limestone" },
-  { src: foundation, title: "New Home Foundation", meta: "Slab on grade · 1,800 sq ft" },
-  { src: stairs, title: "Front Entry Stairs", meta: "Exposed aggregate, stone risers" },
+  { src: wall, title: "Stone Gate Pillar", meta: "Hand-laid masonry · custom cap" },
+  { src: foundation, title: "New Home Foundation", meta: "Poured walls & footings" },
+  { src: stairs, title: "Foundation Pour", meta: "Boom pump placement · ICF forms" },
   { src: sidewalk, title: "Neighborhood Walkway", meta: "Public works · 380 lf" },
 ];
 
