@@ -81,5 +81,60 @@ export const submitQuote = createServerFn({ method: "POST" })
       throw new Error("Could not save your request. Please call us directly.");
     }
 
+
+    // Best-effort: enqueue confirmation email to the customer.
+    // Failures here must NOT fail the form submission (Airtable already saved).
+    try {
+      const supabaseUrl = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
+      const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+      if (supabaseUrl && supabaseServiceKey) {
+        const supabase = createClient(supabaseUrl, supabaseServiceKey);
+        const messageId = crypto.randomUUID();
+        const templateData = {
+          name: data.name,
+          projectType: data.projectType,
+          address: data.address,
+          timeline: data.timeline,
+        };
+        const element = React.createElement(QuoteConfirmationEmail, templateData);
+        const html = await renderAsync(element);
+        const text = await renderAsync(element, { plainText: true });
+
+        await supabase.from("email_send_log").insert({
+          message_id: messageId,
+          template_name: "quote-confirmation",
+          recipient_email: data.email,
+          status: "pending",
+        });
+
+        const subject =
+          typeof quoteConfirmationTemplate.subject === "function"
+            ? quoteConfirmationTemplate.subject(templateData)
+            : quoteConfirmationTemplate.subject;
+
+        const { error: enqueueError } = await supabase.rpc("enqueue_email", {
+          queue_name: "transactional_emails",
+          payload: {
+            message_id: messageId,
+            to: data.email,
+            from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
+            sender_domain: SENDER_DOMAIN,
+            subject,
+            html,
+            text,
+            purpose: "transactional",
+            label: "quote-confirmation",
+            queued_at: new Date().toISOString(),
+          },
+        });
+        if (enqueueError) {
+          console.error("Failed to enqueue quote confirmation email", enqueueError);
+        }
+      }
+    } catch (err) {
+      console.error("Quote confirmation email error", err);
+    }
+
     return { ok: true as const };
   });
+
