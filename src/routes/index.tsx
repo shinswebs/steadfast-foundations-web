@@ -48,11 +48,11 @@ const SERVICES = [
 
 const PROJECTS = [
   { src: driveway, title: "Shop Slab & Driveway", meta: "Broom finish · pump placement" },
-  { src: patio, title: "Backyard Stone Patio", meta: "Hand-laid flagstone" },
+  { src: patio, title: "Natural Flagstone Patio", meta: "Hand-laid · custom cuts" },
   { src: wall, title: "Stone Gate Pillar", meta: "Hand-laid masonry · custom cap" },
   { src: foundation, title: "New Home Foundation", meta: "Poured walls & footings" },
-  { src: stairs, title: "Foundation Pour", meta: "Boom pump placement · ICF forms" },
-  { src: sidewalk, title: "Neighborhood Walkway", meta: "Public works · 380 lf" },
+  { src: stairs, title: "Walkout Entry & Armour Wall", meta: "Concrete pad · stacked stone retaining" },
+  { src: sidewalk, title: "Service Trenching", meta: "Excavation · buried utilities" },
 ];
 
 function Index() {
