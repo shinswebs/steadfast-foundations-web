@@ -44,11 +44,11 @@ const SERVICES = [
 
 
 const PROJECTS = [
-  { src: driveway, title: "Residential Driveway", meta: "Broom finish · 2,400 sq ft" },
+  { src: driveway, title: "Shop Slab & Driveway", meta: "Broom finish · pump placement" },
   { src: patio, title: "Backyard Stone Patio", meta: "Hand-laid flagstone" },
-  { src: wall, title: "Tiered Retaining Wall", meta: "Natural limestone" },
-  { src: foundation, title: "New Home Foundation", meta: "Slab on grade · 1,800 sq ft" },
-  { src: stairs, title: "Front Entry Stairs", meta: "Exposed aggregate, stone risers" },
+  { src: wall, title: "Stone Gate Pillar", meta: "Hand-laid masonry · custom cap" },
+  { src: foundation, title: "New Home Foundation", meta: "Poured walls & footings" },
+  { src: stairs, title: "Foundation Pour", meta: "Boom pump placement · ICF forms" },
   { src: sidewalk, title: "Neighborhood Walkway", meta: "Public works · 380 lf" },
 ];
 
