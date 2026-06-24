@@ -534,7 +534,7 @@ function Footer() {
         <div>
           <div className="font-serif text-lg text-foreground">Curran Concrete &amp; Masonry Inc.</div>
           <div className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">
-            Est. 1988 · Family Owned
+            Family Trade Since 1979 · Family Owned
           </div>
         </div>
         <address className="text-sm not-italic text-ink-soft">
