@@ -2,18 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { submitQuote } from "@/lib/quote-submit.functions";
-import heroImg from "@/assets/hero.jpg";
+import heroAsset from "@/assets/curran-stone-gable.jpg.asset.json";
 import drivewayAsset from "@/assets/curran-driveway-broom.jpg.asset.json";
-import patio from "@/assets/project-patio.jpg";
+import patioAsset from "@/assets/curran-flagstone-patio.jpg.asset.json";
 import pillarAsset from "@/assets/curran-stone-pillar.jpg.asset.json";
 import foundationAsset from "@/assets/curran-foundation-walls.jpg.asset.json";
-import footingsAsset from "@/assets/curran-foundation-pump.jpg.asset.json";
-import sidewalk from "@/assets/project-sidewalk.jpg";
+import walkoutAsset from "@/assets/curran-walkout-entry.jpg.asset.json";
+import trenchAsset from "@/assets/curran-trenching.jpg.asset.json";
 
+const heroImg = heroAsset.url;
 const driveway = drivewayAsset.url;
+const patio = patioAsset.url;
 const wall = pillarAsset.url;
 const foundation = foundationAsset.url;
-const stairs = footingsAsset.url;
+const stairs = walkoutAsset.url;
+const sidewalk = trenchAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,11 +48,11 @@ const SERVICES = [
 
 const PROJECTS = [
   { src: driveway, title: "Shop Slab & Driveway", meta: "Broom finish · pump placement" },
-  { src: patio, title: "Backyard Stone Patio", meta: "Hand-laid flagstone" },
+  { src: patio, title: "Natural Flagstone Patio", meta: "Hand-laid · custom cuts" },
   { src: wall, title: "Stone Gate Pillar", meta: "Hand-laid masonry · custom cap" },
   { src: foundation, title: "New Home Foundation", meta: "Poured walls & footings" },
-  { src: stairs, title: "Foundation Pour", meta: "Boom pump placement · ICF forms" },
-  { src: sidewalk, title: "Neighborhood Walkway", meta: "Public works · 380 lf" },
+  { src: stairs, title: "Walkout Entry & Armour Wall", meta: "Concrete pad · stacked stone retaining" },
+  { src: sidewalk, title: "Service Trenching", meta: "Excavation · buried utilities" },
 ];
 
 function Index() {
@@ -132,7 +135,7 @@ function Hero() {
           <div className="absolute -inset-3 -z-10 border border-border" aria-hidden />
           <img
             src={heroImg}
-            alt="Master mason hand-finishing freshly poured concrete with a steel trowel"
+            alt="Custom natural stone gable with arched window on a Curran-built home"
             width={1600}
             height={1100}
             className="h-full w-full object-cover grayscale-[0.15]"
