@@ -373,7 +373,7 @@ function Quote() {
             </div>
             <div>
               <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Email</dt>
-              <dd className="mt-1">estimates@curranconcrete.com</dd>
+              <dd className="mt-1">mattcurran@outlook.com</dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Hours</dt>
@@ -549,7 +549,7 @@ function Footer() {
             Contact
           </div>
           <div className="mt-2">(519) 943-4565</div>
-          <div>estimates@curranconcrete.com</div>
+          <div>mattcurran@outlook.com</div>
           <div className="mt-3 text-xs text-muted-foreground">
             Serving Mono, Orangeville, Caledon, Shelburne &amp; surrounding areas
           </div>
