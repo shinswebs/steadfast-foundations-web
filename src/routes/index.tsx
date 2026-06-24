@@ -140,10 +140,10 @@ function Hero() {
 
 function Pillars() {
   const items = [
-    { k: "62", v: "Years in business" },
+    { k: "20+", v: "Years of experience" },
     { k: "2nd", v: "Family generation" },
     { k: "1,000+", v: "Projects completed" },
-    { k: "A+", v: "BBB rating · Fully insured" },
+    { k: "500+", v: "Trusted by local homeowners" },
   ];
   return (
     <section className="border-b border-border bg-stone-100/60">
