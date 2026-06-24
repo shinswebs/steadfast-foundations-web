@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Family-owned concrete and masonry contractor specializing in driveways, patios, foundations, retaining walls, and custom stonework. Request a free estimate.",
+          "Family-owned concrete and masonry contractor specializing in gate posts, foundations, flatwork, shop floors, custom masonry, and retaining walls. Request a free estimate.",
       },
     ],
   }),
@@ -25,15 +25,14 @@ export const Route = createFileRoute("/")({
 });
 
 const SERVICES = [
-  { name: "Driveways", desc: "Broom, stamped, and exposed aggregate finishes built to outlast the freeze-thaw." },
-  { name: "Patios", desc: "Outdoor living surfaces poured, stamped, or stone-laid to match your home." },
-  { name: "Sidewalks", desc: "Straight, clean pours with proper drainage and code-compliant access." },
-  { name: "Foundations", desc: "Footings, stem walls, and full basements engineered for the long haul." },
-  { name: "Slabs", desc: "Garage, shop, and equipment pads reinforced and finished to spec." },
+  { name: "Gate Posts", desc: "Solid, plumb posts set deep below frost — built to carry a gate for decades without shifting." },
+  { name: "Concrete Foundations", desc: "Footings, stem walls, and full foundations engineered for the long haul." },
+  { name: "Flatwork", desc: "Driveways, sidewalks, patios, and pads poured flat, finished clean, and built to outlast the freeze-thaw." },
+  { name: "Shop Floors", desc: "Reinforced slabs for shops, garages, and equipment bays — finished to spec and ready for hard use." },
+  { name: "Custom Masonry", desc: "Brick, block, stone veneer, chimneys, and fire features by experienced hands." },
   { name: "Retaining Walls", desc: "Block, poured, and natural stone walls that hold the line for decades." },
-  { name: "Stairs & Steps", desc: "Front entries, stoops, and stairways formed with clean, even rise." },
-  { name: "Custom Masonry", desc: "Chimneys, veneer, fire features, and repairs by experienced hands." },
 ];
+
 
 const PROJECTS = [
   { src: driveway, title: "Residential Driveway", meta: "Broom finish · 2,400 sq ft" },
@@ -283,15 +282,15 @@ function Projects() {
 }
 
 const PROJECT_TYPES = [
-  "Driveway",
-  "Patio",
-  "Sidewalk",
-  "Foundation",
-  "Slab",
+  "Gate Posts",
+  "Concrete Foundation",
+  "Flatwork (driveway, patio, sidewalk)",
+  "Shop Floor",
+  "Custom Masonry",
   "Retaining Wall",
-  "Stairs",
   "Other",
 ];
+
 
 function Quote() {
   const [sent, setSent] = useState(false);
