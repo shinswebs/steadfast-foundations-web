@@ -205,10 +205,11 @@ function Legacy() {
         </div>
         <div className="space-y-5 text-ink-soft md:col-span-7">
           <p>
-            In 1988, Howard Curran poured his first driveway out of a single
-            mixer truck and a hand float. He believed the only way to build a
-            business was the same way you build a foundation — square, level,
-            and honest.
+            Howard Curran started out laying brick and stone, learning the
+            trade one course at a time. In 1988, he transitioned into concrete
+            and founded Curran Concrete & Masonry on a simple belief: the only
+            way to build a business is the same way you build a foundation —
+            square, level, and honest.
           </p>
           <p>
             His son, Matt Curran, grew up on those job sites and is now
