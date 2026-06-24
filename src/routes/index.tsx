@@ -102,7 +102,7 @@ function Hero() {
     <section id="top" className="relative overflow-hidden border-b border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-7">
-          <div className="eyebrow mb-6">Established 1988 · Second Generation</div>
+          <div className="eyebrow mb-6">FAMILY TRADE SINCE 1979 · SECOND GENERATION</div>
           <h1 className="font-serif text-5xl leading-[1.05] text-foreground md:text-7xl">
             Concrete and stone,
             <br />
