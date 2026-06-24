@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react'
 import { template as quoteConfirmation } from './quote-confirmation'
+import { template as quoteNotification } from './quote-notification'
+
 
 export interface TemplateEntry {
   component: ComponentType<any>
