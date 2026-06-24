@@ -291,7 +291,7 @@ const PROJECT_TYPES = [
   "Flatwork (driveway, patio, sidewalk)",
   "Shop Floor",
   "Custom Masonry",
-  "Retaining Wall",
+  "Excavation / Grading",
   "Other",
 ];
 
