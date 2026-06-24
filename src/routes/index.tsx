@@ -142,7 +142,7 @@ function Pillars() {
   const items = [
     { k: "62", v: "Years in business" },
     { k: "2nd", v: "Family generation" },
-    { k: "4,200+", v: "Projects completed" },
+    { k: "500+", v: "Projects completed" },
     { k: "A+", v: "BBB rating · Fully insured" },
   ];
   return (
