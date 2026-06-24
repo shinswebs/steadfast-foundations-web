@@ -550,6 +550,16 @@ function Footer() {
           </div>
           <div className="mt-2">(519) 943-4565</div>
           <div>mattcurran@outlook.com</div>
+          <div className="mt-1">
+            <a
+              href="https://www.instagram.com/curranconcrete"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink-soft hover:text-brick"
+            >
+              Instagram · @curranconcrete
+            </a>
+          </div>
           <div className="mt-3 text-xs text-muted-foreground">
             Serving Mono, Orangeville, Caledon, Shelburne &amp; surrounding areas
           </div>
