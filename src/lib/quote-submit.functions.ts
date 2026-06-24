@@ -1,5 +1,5 @@
 import * as React from "react";
-import { render as renderAsync } from "@react-email/components";
+import { render as renderAsync } from "@react-email/render";
 import { createClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
