@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { submitQuote } from "@/lib/quote-submit.functions";
-import heroAsset from "@/assets/curran-stone-gable.jpg.asset.json";
+import heroAsset from "@/assets/hero-garage-slab.jpg.asset.json";
 import drivewayAsset from "@/assets/curran-driveway-broom.jpg.asset.json";
 import patioAsset from "@/assets/curran-flagstone-patio.jpg.asset.json";
 import pillarAsset from "@/assets/curran-stone-pillar.jpg.asset.json";
@@ -135,7 +135,7 @@ function Hero() {
           <div className="absolute -inset-3 -z-10 border border-border" aria-hidden />
           <img
             src={heroImg}
-            alt="Custom natural stone gable with arched window on a Curran-built home"
+            alt="Freshly poured and finished concrete garage slab inside a framed structure"
             width={1600}
             height={1100}
             className="h-full w-full object-cover grayscale-[0.15]"
