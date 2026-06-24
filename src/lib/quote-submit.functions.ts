@@ -1,5 +1,17 @@
+import * as React from "react";
+import { render as renderAsync } from "@react-email/components";
+import { createClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+
+import QuoteConfirmationEmail, {
+  template as quoteConfirmationTemplate,
+} from "./email-templates/quote-confirmation";
+
+const SITE_NAME = "Curran Concrete & Masonry";
+const SENDER_DOMAIN = "notify.curranconcrete.com";
+const FROM_DOMAIN = "curranconcrete.com";
+
 
 const AIRTABLE_BASE_ID = "app9QgUtU9370rDeG";
 const AIRTABLE_TABLE_ID = "tblT2ui8Z2B0MtzyJ";
