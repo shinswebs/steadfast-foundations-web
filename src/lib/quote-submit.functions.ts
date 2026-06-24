@@ -7,11 +7,8 @@ import { z } from "zod";
 import QuoteConfirmationEmail, {
   template as quoteConfirmationTemplate,
 } from "./email-templates/quote-confirmation";
-import QuoteNotificationEmail, {
-  template as quoteNotificationTemplate,
-} from "./email-templates/quote-notification";
 
-const INTERNAL_NOTIFY_EMAIL = "hello@curranconcrete.com";
+
 
 
 const SITE_NAME = "Curran Concrete & Masonry";
@@ -138,57 +135,8 @@ export const submitQuote = createServerFn({ method: "POST" })
         if (enqueueError) {
           console.error("Failed to enqueue quote confirmation email", enqueueError);
         }
-
-        // Internal notification to the company
-        const notifyMessageId = crypto.randomUUID();
-        const notifyData = {
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          address: data.address,
-          projectType: data.projectType,
-          workType: data.workType,
-          timeline: data.timeline,
-          contactMethod: data.contactMethod,
-          description: data.description,
-        };
-        const notifyElement = React.createElement(QuoteNotificationEmail, notifyData);
-        const notifyHtml = await renderAsync(notifyElement);
-        const notifyText = await renderAsync(notifyElement, { plainText: true });
-
-        await supabase.from("email_send_log").insert({
-          message_id: notifyMessageId,
-          template_name: "quote-notification",
-          recipient_email: INTERNAL_NOTIFY_EMAIL,
-          status: "pending",
-        });
-
-        const rawNotifySubject: unknown = quoteNotificationTemplate.subject;
-        const notifySubject =
-          typeof rawNotifySubject === "function"
-            ? (rawNotifySubject as (d: Record<string, unknown>) => string)(notifyData)
-            : (rawNotifySubject as string);
-
-        const { error: notifyError } = await supabase.rpc("enqueue_email", {
-          queue_name: "transactional_emails",
-          payload: {
-            message_id: notifyMessageId,
-            to: INTERNAL_NOTIFY_EMAIL,
-            from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
-            reply_to: data.email,
-            sender_domain: SENDER_DOMAIN,
-            subject: notifySubject,
-            html: notifyHtml,
-            text: notifyText,
-            purpose: "transactional",
-            label: "quote-notification",
-            queued_at: new Date().toISOString(),
-          },
-        });
-        if (notifyError) {
-          console.error("Failed to enqueue quote notification email", notifyError);
-        }
       }
+
     } catch (err) {
       console.error("Quote confirmation email error", err);
     }
