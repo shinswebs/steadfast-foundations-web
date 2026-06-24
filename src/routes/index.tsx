@@ -3,12 +3,17 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { submitQuote } from "@/lib/quote-submit.functions";
 import heroImg from "@/assets/hero.jpg";
-import driveway from "@/assets/project-driveway.jpg";
+import drivewayAsset from "@/assets/curran-driveway-broom.jpg.asset.json";
 import patio from "@/assets/project-patio.jpg";
-import wall from "@/assets/project-wall.jpg";
-import foundation from "@/assets/project-foundation.jpg";
-import stairs from "@/assets/project-stairs.jpg";
+import pillarAsset from "@/assets/curran-stone-pillar.jpg.asset.json";
+import foundationAsset from "@/assets/curran-foundation-walls.jpg.asset.json";
+import footingsAsset from "@/assets/curran-foundation-pump.jpg.asset.json";
 import sidewalk from "@/assets/project-sidewalk.jpg";
+
+const driveway = drivewayAsset.url;
+const wall = pillarAsset.url;
+const foundation = foundationAsset.url;
+const stairs = footingsAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
