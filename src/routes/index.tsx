@@ -293,15 +293,6 @@ function Projects() {
   );
 }
 
-const PROJECT_TYPES = [
-  "Gate Posts",
-  "Concrete Foundation",
-  "Flatwork (driveway, patio, sidewalk)",
-  "Shop Floor",
-  "Custom Masonry",
-  "Excavation / Grading",
-  "Other",
-];
 
 
 function Quote() {
