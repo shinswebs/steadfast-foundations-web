@@ -24,8 +24,6 @@ const QuoteSchema = z.object({
   name: z.string().min(1).max(200),
   email: z.string().email().max(200),
   phone: z.string().min(1).max(50),
-  address: z.string().min(1).max(300),
-  projectType: z.string().min(1).max(100),
   workType: z.string().max(100).optional().default(""),
   timeline: z.string().max(100).optional().default(""),
   contactMethod: z.string().max(50).optional().default(""),
@@ -65,8 +63,6 @@ export const submitQuote = createServerFn({ method: "POST" })
                 Name: data.name,
                 Email: data.email,
                 Phone: data.phone,
-                Address: data.address,
-                "Project Type": data.projectType,
                 Timeline: data.timeline,
                 Details: detailsBlock,
                 Status: "New",
@@ -95,8 +91,6 @@ export const submitQuote = createServerFn({ method: "POST" })
         const messageId = crypto.randomUUID();
         const templateData = {
           name: data.name,
-          projectType: data.projectType,
-          address: data.address,
           timeline: data.timeline,
         };
         const element = React.createElement(QuoteConfirmationEmail, templateData);

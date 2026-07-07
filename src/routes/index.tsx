@@ -293,15 +293,6 @@ function Projects() {
   );
 }
 
-const PROJECT_TYPES = [
-  "Gate Posts",
-  "Concrete Foundation",
-  "Flatwork (driveway, patio, sidewalk)",
-  "Shop Floor",
-  "Custom Masonry",
-  "Excavation / Grading",
-  "Other",
-];
 
 
 function Quote() {
@@ -318,8 +309,6 @@ function Quote() {
       name: String(fd.get("name") ?? ""),
       email: String(fd.get("email") ?? ""),
       phone: String(fd.get("phone") ?? ""),
-      address: String(fd.get("address") ?? ""),
-      projectType: String(fd.get("projectType") ?? ""),
       workType: String(fd.get("workType") ?? ""),
       timeline: String(fd.get("timeline") ?? ""),
       contactMethod: String(fd.get("contactMethod") ?? ""),
@@ -389,29 +378,6 @@ function Quote() {
               <Field label="Phone Number" name="phone" type="tel" required />
               <div className="md:col-span-2">
                 <Field label="Email Address" name="email" type="email" required />
-              </div>
-            </div>
-          </Fieldset>
-
-          <Fieldset legend="Project Information">
-            <Field label="Property Address" name="address" required />
-            <div className="mt-5">
-              <Label>Type of Project</Label>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {PROJECT_TYPES.map((t) => (
-                  <label key={t} className="cursor-pointer">
-                    <input
-                      type="radio"
-                      name="projectType"
-                      value={t}
-                      className="peer sr-only"
-                      required
-                    />
-                    <span className="inline-block rounded-sm border border-stone-200/30 px-4 py-2 text-sm text-stone-100 transition-colors hover:border-brick peer-checked:border-brick peer-checked:bg-brick peer-checked:text-stone-50">
-                      {t}
-                    </span>
-                  </label>
-                ))}
               </div>
             </div>
           </Fieldset>
