@@ -81,7 +81,6 @@ export const submitQuote = createServerFn({ method: "POST" })
         const messageId = crypto.randomUUID();
         const templateData = {
           name: data.name,
-          timeline: data.timeline,
         };
         const element = React.createElement(QuoteConfirmationEmail, templateData);
         const html = await renderAsync(element);
