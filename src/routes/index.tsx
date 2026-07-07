@@ -318,8 +318,6 @@ function Quote() {
       name: String(fd.get("name") ?? ""),
       email: String(fd.get("email") ?? ""),
       phone: String(fd.get("phone") ?? ""),
-      address: String(fd.get("address") ?? ""),
-      projectType: String(fd.get("projectType") ?? ""),
       workType: String(fd.get("workType") ?? ""),
       timeline: String(fd.get("timeline") ?? ""),
       contactMethod: String(fd.get("contactMethod") ?? ""),
