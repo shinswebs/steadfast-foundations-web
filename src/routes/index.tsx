@@ -309,9 +309,6 @@ function Quote() {
       name: String(fd.get("name") ?? ""),
       email: String(fd.get("email") ?? ""),
       phone: String(fd.get("phone") ?? ""),
-      workType: String(fd.get("workType") ?? ""),
-      timeline: String(fd.get("timeline") ?? ""),
-      contactMethod: String(fd.get("contactMethod") ?? ""),
       description: String(fd.get("description") ?? ""),
     };
     setSubmitting(true);
@@ -392,34 +389,6 @@ function Quote() {
               className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200/40 focus:border-brick"
               placeholder="Size, condition, access, anything that helps us understand what you need…"
             />
-            <div className="mt-5">
-              <Label>Work Type</Label>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {["New Installation", "Replacement", "Repair"].map((t) => (
-                  <Radio key={t} name="workType" value={t} />
-                ))}
-              </div>
-            </div>
-          </Fieldset>
-
-          <Fieldset legend="Timeline">
-            <Label>How soon would you like the work completed?</Label>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {["ASAP", "Within 30 days", "1–3 months", "Just researching"].map((t) => (
-                <Radio key={t} name="timeline" value={t} />
-              ))}
-            </div>
-          </Fieldset>
-
-
-
-
-          <Fieldset legend="Preferred Contact Method">
-            <div className="flex flex-wrap gap-2">
-              {["Phone", "Text", "Email"].map((t) => (
-                <Radio key={t} name="contactMethod" value={t} />
-              ))}
-            </div>
           </Fieldset>
 
           {error && (
@@ -482,16 +451,6 @@ function Field({
   );
 }
 
-function Radio({ name, value }: { name: string; value: string }) {
-  return (
-    <label className="cursor-pointer">
-      <input type="radio" name={name} value={value} className="peer sr-only" required />
-      <span className="inline-block rounded-sm border border-stone-200/30 px-4 py-2 text-sm text-stone-100 transition-colors hover:border-brick peer-checked:border-brick peer-checked:bg-brick peer-checked:text-stone-50">
-        {value}
-      </span>
-    </label>
-  );
-}
 
 function Footer() {
   return (

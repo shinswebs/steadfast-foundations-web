@@ -24,9 +24,6 @@ const QuoteSchema = z.object({
   name: z.string().min(1).max(200),
   email: z.string().email().max(200),
   phone: z.string().min(1).max(50),
-  workType: z.string().max(100).optional().default(""),
-  timeline: z.string().max(100).optional().default(""),
-  contactMethod: z.string().max(50).optional().default(""),
   description: z.string().min(1).max(5000),
 });
 
@@ -39,13 +36,7 @@ export const submitQuote = createServerFn({ method: "POST" })
       throw new Error("Server is not configured to receive submissions.");
     }
 
-    const detailsBlock = [
-      data.description,
-      data.workType ? `\nWork Type: ${data.workType}` : "",
-      data.contactMethod ? `Preferred Contact: ${data.contactMethod}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const detailsBlock = data.description;
 
     const res = await fetch(
       `${GATEWAY_URL}/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_ID}`,
@@ -63,7 +54,6 @@ export const submitQuote = createServerFn({ method: "POST" })
                 Name: data.name,
                 Email: data.email,
                 Phone: data.phone,
-                Timeline: data.timeline,
                 Details: detailsBlock,
                 Status: "New",
               },
@@ -91,7 +81,6 @@ export const submitQuote = createServerFn({ method: "POST" })
         const messageId = crypto.randomUUID();
         const templateData = {
           name: data.name,
-          timeline: data.timeline,
         };
         const element = React.createElement(QuoteConfirmationEmail, templateData);
         const html = await renderAsync(element);
