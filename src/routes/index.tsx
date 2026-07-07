@@ -451,16 +451,6 @@ function Field({
   );
 }
 
-function Radio({ name, value }: { name: string; value: string }) {
-  return (
-    <label className="cursor-pointer">
-      <input type="radio" name={name} value={value} className="peer sr-only" required />
-      <span className="inline-block rounded-sm border border-stone-200/30 px-4 py-2 text-sm text-stone-100 transition-colors hover:border-brick peer-checked:border-brick peer-checked:bg-brick peer-checked:text-stone-50">
-        {value}
-      </span>
-    </label>
-  );
-}
 
 function Footer() {
   return (
