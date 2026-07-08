@@ -216,7 +216,7 @@ function Legacy() {
         </div>
         <div className="space-y-5 text-ink-soft md:col-span-7">
           <p>
-            It started in 1988, when Howard Curran founded J&M Masonry Inc. —
+            It started in 1979, when Howard Curran founded J&M Masonry Inc. —
             laying brick and stone and, down the line, transitioning into
             mainly concrete. He built his name on a simple belief: the only
             way to build a business is the same way you build a foundation —
