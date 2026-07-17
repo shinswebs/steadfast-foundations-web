@@ -102,6 +102,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600;700&display=swap",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Curran Concrete & Masonry Inc.",
+          url: "https://curranconcrete.com",
+          description:
+            "Family-owned concrete and masonry contractor serving Mono, Ontario and surrounding areas.",
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
