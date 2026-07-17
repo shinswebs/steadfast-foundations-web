@@ -352,21 +352,21 @@ function Quote() {
             <br />
             your project.
           </h2>
-          <p className="mt-6 text-stone-200/90">
+          <p className="mt-6 text-stone-100">
             Fill out what you can. We'll follow up within one business day to
             schedule a site visit. No pressure, no hard sell.
           </p>
           <dl className="hairline mt-10 space-y-4 border-stone-200/20 pt-8 text-sm">
             <div>
-              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Call</dt>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Call</dt>
               <dd className="mt-1 font-serif text-xl">(519) 943-4565</dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Email</dt>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Email</dt>
               <dd className="mt-1">mattcurran@outlook.com</dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Hours</dt>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Hours</dt>
               <dd className="mt-1">Mon – Fri · 7am – 5pm</dd>
             </div>
           </dl>
@@ -390,7 +390,7 @@ function Quote() {
               name="description"
               rows={4}
               required
-              className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200/40 focus:border-brick"
+              className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200 focus:border-brick"
               placeholder="Size, condition, access, anything that helps us understand what you need…"
             />
           </Fieldset>
