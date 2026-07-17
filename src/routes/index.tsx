@@ -30,6 +30,45 @@ export const Route = createFileRoute("/")({
           "Family-owned concrete and masonry contractor specializing in gate posts, foundations, flatwork, shop floors, custom masonry, excavation, and grading. Request a free estimate.",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "MasonryContractor",
+          name: "Curran Concrete & Masonry Inc.",
+          telephone: "+1-519-943-4565",
+          url: "https://curranconcrete.com",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "247444 5 Sideroad",
+            addressLocality: "Mono",
+            addressRegion: "ON",
+            postalCode: "L9W 6K8",
+            addressCountry: "CA",
+          },
+          areaServed: {
+            "@type": "GeoCircle",
+            geoMidpoint: {
+              "@type": "GeoCoordinates",
+              latitude: 43.9333,
+              longitude: -80.0667,
+            },
+            geoRadius: "50000",
+          },
+          serviceType: [
+            "Gate Posts",
+            "Concrete Foundations",
+            "Flatwork",
+            "Shop Floors",
+            "Custom Masonry",
+            "Excavation",
+            "Grading",
+            "Layout & Shooting Grades",
+          ],
+        }),
+      },
+    ],
   }),
   component: Index,
 });
