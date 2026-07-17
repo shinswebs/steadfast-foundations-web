@@ -5,7 +5,7 @@ import { submitQuote } from "@/lib/quote-submit.functions";
 import heroAsset from "@/assets/hero-garage-slab.jpg.asset.json";
 import drivewayAsset from "@/assets/curran-driveway-broom.jpg.asset.json";
 import patioAsset from "@/assets/curran-flagstone-patio.jpg.asset.json";
-import pillarAsset from "@/assets/curran-stone-pillar.jpg.asset.json";
+import pillarAsset from "@/assets/curran-stone-gateposts.jpg.asset.json";
 import foundationAsset from "@/assets/curran-foundation-walls.jpg.asset.json";
 import walkoutAsset from "@/assets/curran-walkout-entry.jpg.asset.json";
 import trenchAsset from "@/assets/curran-trenching.jpg.asset.json";
