@@ -424,7 +424,7 @@ function Fieldset({ legend, children }: { legend: string; children: React.ReactN
 
 function Label({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
   return (
-    <label htmlFor={htmlFor} className="text-xs uppercase tracking-[0.15em] text-stone-200/70">
+    <label htmlFor={htmlFor} className="text-xs uppercase tracking-[0.15em] text-stone-200">
       {children}
     </label>
   );
@@ -449,7 +449,7 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200/40 focus:border-brick"
+        className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200 focus:border-brick"
       />
     </div>
   );
