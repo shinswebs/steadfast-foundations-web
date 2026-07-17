@@ -61,12 +61,14 @@ function Index() {
   return (
     <div className="relative">
       <Nav />
-      <Hero />
-      <Pillars />
-      <Services />
-      <Legacy />
-      <Projects />
-      <Quote />
+      <main id="main-content">
+        <Hero />
+        <Pillars />
+        <Services />
+        <Legacy />
+        <Projects />
+        <Quote />
+      </main>
       <Footer />
     </div>
   );
@@ -78,11 +80,11 @@ function Nav() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <a href="#top" className="flex items-baseline gap-3">
           <span className="font-serif text-xl text-foreground">Curran</span>
-          <span className="text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
+          <span className="text-[0.65rem] uppercase tracking-[0.2em] text-foreground">
             Concrete &amp; Masonry
           </span>
         </a>
-        <nav className="hidden items-center gap-8 text-sm text-ink-soft md:flex">
+        <nav className="hidden items-center gap-8 text-sm text-foreground md:flex">
           <a href="#services" className="hover:text-foreground">Services</a>
           <a href="#legacy" className="hover:text-foreground">Our Story</a>
           <a href="#projects" className="hover:text-foreground">Projects</a>
@@ -110,7 +112,7 @@ function Hero() {
             <br />
             <span className="italic text-brick">built to outlast us.</span>
           </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft">
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-foreground">
             Based in Mono, Ontario and serving Orangeville, Caledon, Shelburne,
             Dufferin County and the surrounding areas, Curran Concrete &amp;
             Masonry has been installing concrete, laying stone, excavating and
@@ -161,7 +163,7 @@ function Pillars() {
         {items.map((i) => (
           <div key={i.v} className="px-6 py-8 text-center">
             <div className="font-serif text-3xl text-foreground md:text-4xl">{i.k}</div>
-            <div className="mt-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+            <div className="mt-2 text-xs uppercase tracking-[0.15em] text-foreground">
               {i.v}
             </div>
           </div>
@@ -181,7 +183,7 @@ function Services() {
             <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
               Residential &amp; commercial concrete, end to end.
             </h2>
-            <p className="mt-6 text-ink-soft">
+            <p className="mt-6 text-foreground">
               We handle the form work, the pour, the finish, and the cleanup —
               in-house, with our own crews. No middle men, no subcontracted
               quality.
@@ -194,7 +196,7 @@ function Services() {
                   <h3 className="font-serif text-xl text-foreground">{s.name}</h3>
                   <span className="text-xs text-brick">+</span>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{s.desc}</p>
+                <p className="mt-3 text-sm leading-relaxed text-foreground">{s.desc}</p>
               </li>
             ))}
           </ul>
@@ -216,7 +218,7 @@ function Legacy() {
             <span className="italic text-brick">Second generation.</span>
           </h2>
         </div>
-        <div className="space-y-5 text-ink-soft md:col-span-7">
+        <div className="space-y-5 text-foreground md:col-span-7">
           <p>
             It started in 1979, when Howard Curran founded J&M Masonry Inc. —
             laying brick and stone and, down the line, transitioning into
@@ -241,7 +243,7 @@ function Legacy() {
             <p className="font-serif text-lg italic text-foreground">
               "We pour it like our name is going to be on it. Because it is."
             </p>
-            <p className="mt-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+            <p className="mt-2 text-xs uppercase tracking-[0.15em] text-foreground">
               — Matt Curran, Owner
             </p>
           </div>
@@ -285,7 +287,7 @@ function Projects() {
               </div>
               <figcaption className="flex items-baseline justify-between p-5">
                 <span className="font-serif text-lg text-foreground">{p.title}</span>
-                <span className="text-xs text-muted-foreground">{p.meta}</span>
+                <span className="text-xs text-foreground">{p.meta}</span>
               </figcaption>
             </figure>
           ))}
@@ -350,21 +352,21 @@ function Quote() {
             <br />
             your project.
           </h2>
-          <p className="mt-6 text-stone-200/90">
+          <p className="mt-6 text-stone-100">
             Fill out what you can. We'll follow up within one business day to
             schedule a site visit. No pressure, no hard sell.
           </p>
           <dl className="hairline mt-10 space-y-4 border-stone-200/20 pt-8 text-sm">
             <div>
-              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Call</dt>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Call</dt>
               <dd className="mt-1 font-serif text-xl">(519) 943-4565</dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Email</dt>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Email</dt>
               <dd className="mt-1">mattcurran@outlook.com</dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200/60">Hours</dt>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Hours</dt>
               <dd className="mt-1">Mon – Fri · 7am – 5pm</dd>
             </div>
           </dl>
@@ -388,7 +390,7 @@ function Quote() {
               name="description"
               rows={4}
               required
-              className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200/40 focus:border-brick"
+              className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200 focus:border-brick"
               placeholder="Size, condition, access, anything that helps us understand what you need…"
             />
           </Fieldset>
@@ -422,7 +424,7 @@ function Fieldset({ legend, children }: { legend: string; children: React.ReactN
 
 function Label({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
   return (
-    <label htmlFor={htmlFor} className="text-xs uppercase tracking-[0.15em] text-stone-200/70">
+    <label htmlFor={htmlFor} className="text-xs uppercase tracking-[0.15em] text-stone-200">
       {children}
     </label>
   );
@@ -447,7 +449,7 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200/40 focus:border-brick"
+        className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200 focus:border-brick"
       />
     </div>
   );
@@ -466,19 +468,19 @@ function Footer() {
             height={160}
             className="h-auto w-28"
           />
-          <div className="mt-3 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+          <div className="mt-3 text-xs uppercase tracking-[0.18em] text-foreground">
             Family Trade Since 1979 · Family Owned
           </div>
         </div>
-        <address className="text-sm not-italic text-ink-soft">
-          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        <address className="text-sm not-italic text-foreground">
+          <div className="text-xs uppercase tracking-[0.18em] text-foreground">
             Visit / Mail
           </div>
           <div className="mt-2">247444 5 Sideroad</div>
           <div>Mono, Ontario L9W 6K8</div>
         </address>
-        <div className="text-sm text-ink-soft">
-          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="text-sm text-foreground">
+          <div className="text-xs uppercase tracking-[0.18em] text-foreground">
             Contact
           </div>
           <div className="mt-2">(519) 943-4565</div>
@@ -488,18 +490,18 @@ function Footer() {
               href="https://www.instagram.com/curranconcrete"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ink-soft hover:text-brick"
+              className="text-foreground hover:text-brick"
             >
               Instagram · @curranconcrete
             </a>
           </div>
-          <div className="mt-3 text-xs text-muted-foreground">
+          <div className="mt-3 text-xs text-foreground">
             Serving Mono, Orangeville, Caledon, Shelburne &amp; surrounding areas
           </div>
         </div>
-        <div className="text-sm text-ink-soft md:text-right">
+        <div className="text-sm text-foreground md:text-right">
           Licensed · Bonded · Fully Insured
-          <div className="mt-1 text-xs text-muted-foreground">
+          <div className="mt-1 text-xs text-foreground">
             © {new Date().getFullYear()} Curran Concrete &amp; Masonry, Inc.
           </div>
         </div>
