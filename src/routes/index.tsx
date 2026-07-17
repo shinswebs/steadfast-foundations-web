@@ -468,19 +468,19 @@ function Footer() {
             height={160}
             className="h-auto w-28"
           />
-          <div className="mt-3 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+          <div className="mt-3 text-xs uppercase tracking-[0.18em] text-foreground">
             Family Trade Since 1979 · Family Owned
           </div>
         </div>
-        <address className="text-sm not-italic text-ink-soft">
-          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        <address className="text-sm not-italic text-foreground">
+          <div className="text-xs uppercase tracking-[0.18em] text-foreground">
             Visit / Mail
           </div>
           <div className="mt-2">247444 5 Sideroad</div>
           <div>Mono, Ontario L9W 6K8</div>
         </address>
-        <div className="text-sm text-ink-soft">
-          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="text-sm text-foreground">
+          <div className="text-xs uppercase tracking-[0.18em] text-foreground">
             Contact
           </div>
           <div className="mt-2">(519) 943-4565</div>
@@ -490,18 +490,18 @@ function Footer() {
               href="https://www.instagram.com/curranconcrete"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ink-soft hover:text-brick"
+              className="text-foreground hover:text-brick"
             >
               Instagram · @curranconcrete
             </a>
           </div>
-          <div className="mt-3 text-xs text-muted-foreground">
+          <div className="mt-3 text-xs text-foreground">
             Serving Mono, Orangeville, Caledon, Shelburne &amp; surrounding areas
           </div>
         </div>
-        <div className="text-sm text-ink-soft md:text-right">
+        <div className="text-sm text-foreground md:text-right">
           Licensed · Bonded · Fully Insured
-          <div className="mt-1 text-xs text-muted-foreground">
+          <div className="mt-1 text-xs text-foreground">
             © {new Date().getFullYear()} Curran Concrete &amp; Masonry, Inc.
           </div>
         </div>
