@@ -9,6 +9,7 @@ import pillarAsset from "@/assets/curran-stone-gateposts.jpg.asset.json";
 import foundationAsset from "@/assets/curran-foundation-walls.jpg.asset.json";
 import walkoutAsset from "@/assets/curran-walkout-entry.jpg.asset.json";
 import trenchAsset from "@/assets/curran-trenching.jpg.asset.json";
+import logoAsset from "@/assets/curran-logo-footer.png.asset.json";
 
 const heroImg = heroAsset.url;
 const driveway = drivewayAsset.url;
