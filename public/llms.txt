@@ -1,0 +1,13 @@
+# Curran Concrete & Masonry Inc.
+
+> Family-owned concrete and masonry contractor based in Mono, Ontario, serving Orangeville, Caledon, and surrounding areas with gate posts, foundations, flatwork, shop floors, custom masonry, excavation, and grading.
+
+Curran Concrete & Masonry Inc. is a second-generation, family-run contractor built on the Curran family trade. The company provides residential and light commercial concrete and masonry work across Dufferin County and the surrounding region, emphasizing fair pricing, quality workmanship, and lasting results.
+
+## Pages
+
+- [Home](/): Overview of services, company story, completed project gallery, and a free estimate request form.
+- [Services](/#services): Gate posts, concrete foundations, flatwork, shop floors, custom masonry, excavation, grading, and layout services.
+- [Our Story](/#legacy): Background on the Curran family trade and the company’s foundation in concrete and masonry.
+- [Projects](/#projects): Photo gallery of completed concrete and masonry work.
+- [Request Estimate](/#quote): Contact form to request a free quote for concrete or masonry work.
