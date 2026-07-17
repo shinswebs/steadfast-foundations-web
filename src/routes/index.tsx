@@ -9,6 +9,7 @@ import pillarAsset from "@/assets/curran-stone-gateposts.jpg.asset.json";
 import foundationAsset from "@/assets/curran-foundation-walls.jpg.asset.json";
 import walkoutAsset from "@/assets/curran-walkout-entry.jpg.asset.json";
 import trenchAsset from "@/assets/curran-trenching.jpg.asset.json";
+import logoAsset from "@/assets/curran-logo-footer.png.asset.json";
 
 const heroImg = heroAsset.url;
 const driveway = drivewayAsset.url;
@@ -17,6 +18,7 @@ const wall = pillarAsset.url;
 const foundation = foundationAsset.url;
 const stairs = walkoutAsset.url;
 const sidewalk = trenchAsset.url;
+const logoUrl = logoAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -457,8 +459,14 @@ function Footer() {
     <footer className="bg-background">
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-4">
         <div>
-          <div className="font-serif text-lg text-foreground">Curran Concrete &amp; Masonry Inc.</div>
-          <div className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+          <img
+            src={logoUrl}
+            alt="Curran Concrete & Masonry Inc. badge logo"
+            width={160}
+            height={160}
+            className="h-auto w-28"
+          />
+          <div className="mt-3 text-xs uppercase tracking-[0.18em] text-muted-foreground">
             Family Trade Since 1979 · Family Owned
           </div>
         </div>
