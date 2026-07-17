@@ -18,6 +18,7 @@ const wall = pillarAsset.url;
 const foundation = foundationAsset.url;
 const stairs = walkoutAsset.url;
 const sidewalk = trenchAsset.url;
+const logoUrl = logoAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
