@@ -434,6 +434,77 @@ function Projects() {
   );
 }
 
+function ServiceAreas() {
+  return (
+    <section id="service-areas" className="border-b border-border bg-stone-100/60">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <div className="eyebrow mb-4">Where We Work</div>
+          <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
+            Your local concrete
+            <br />
+            <span className="italic text-brick">contractor in Dufferin County.</span>
+          </h2>
+          <p className="mt-6 text-foreground">
+            We're based at 247444 5 Sideroad in Mono, Ontario — a short drive
+            from most of the towns and concession roads we pour on. If you're
+            searching for a concrete contractor near you in the list below,
+            you're in our backyard.
+          </p>
+          <a
+            href="#quote"
+            className="mt-8 inline-flex items-center justify-center rounded-sm bg-ink px-6 py-3 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep"
+          >
+            Request a Free Estimate
+          </a>
+        </div>
+        <div className="md:col-span-7">
+          <ul className="grid grid-cols-2 gap-px bg-border sm:grid-cols-3">
+            {SERVICE_AREAS.map((city) => (
+              <li
+                key={city}
+                className="bg-background px-5 py-6 text-sm font-medium text-foreground"
+              >
+                {city}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm leading-relaxed text-foreground">
+            Concrete foundations, driveways, patios, sidewalks, shop floors,
+            gate posts, stone masonry, excavation and grading — residential,
+            agricultural and light commercial — throughout Dufferin County,
+            Simcoe County and north Peel.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="border-b border-border">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <div className="eyebrow mb-4">Common Questions</div>
+          <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
+            Straight answers,
+            <br />
+            <span className="italic text-brick">before you call.</span>
+          </h2>
+        </div>
+        <dl className="grid gap-px bg-border md:col-span-8">
+          {FAQS.map((f) => (
+            <div key={f.q} className="bg-background p-7">
+              <dt className="font-serif text-xl text-foreground">{f.q}</dt>
+              <dd className="mt-3 text-sm leading-relaxed text-foreground">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
 
 
 function Quote() {
