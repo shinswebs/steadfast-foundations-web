@@ -104,7 +104,11 @@ export const Route = createFileRoute("/")({
           foundingDate: "1979",
           priceRange: "$$",
           currenciesAccepted: "CAD",
-          sameAs: ["https://www.instagram.com/curranconcrete"],
+          sameAs: [
+            "https://www.instagram.com/curranconcrete",
+            "https://share.google/jIFAhV0ZUC8zYjUHx",
+          ],
+          hasMap: "https://share.google/jIFAhV0ZUC8zYjUHx",
           address: {
             "@type": "PostalAddress",
             streetAddress: "247444 5 Sideroad",
