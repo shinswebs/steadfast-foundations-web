@@ -201,7 +201,10 @@ function Index() {
         <Services />
         <Legacy />
         <Projects />
+        <ServiceAreas />
+        <Faq />
         <Quote />
+
       </main>
       <Footer />
     </div>
