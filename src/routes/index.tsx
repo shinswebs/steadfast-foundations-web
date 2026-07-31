@@ -125,7 +125,7 @@ function Nav() {
         </a>
         <nav className="hidden items-center gap-8 text-sm text-foreground md:flex">
           <a href="#services" className="hover:text-foreground">Services</a>
-          <a href="#legacy" className="hover:text-foreground">Our Story</a>
+          <a href="#our-story" className="hover:text-foreground">Our Story</a>
           <a href="#projects" className="hover:text-foreground">Projects</a>
           <a href="#quote" className="hover:text-foreground">Request Estimate</a>
         </nav>
@@ -247,7 +247,7 @@ function Services() {
 
 function Legacy() {
   return (
-    <section id="legacy" className="border-b border-border bg-stone-100/60">
+    <section id="our-story" className="border-b border-border bg-stone-100/60">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="eyebrow mb-4">Our Story</div>
