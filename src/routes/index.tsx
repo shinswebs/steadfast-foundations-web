@@ -104,7 +104,11 @@ export const Route = createFileRoute("/")({
           foundingDate: "1979",
           priceRange: "$$",
           currenciesAccepted: "CAD",
-          sameAs: ["https://www.instagram.com/curranconcrete"],
+          sameAs: [
+            "https://www.instagram.com/curranconcrete",
+            "https://share.google/jIFAhV0ZUC8zYjUHx",
+          ],
+          hasMap: "https://share.google/jIFAhV0ZUC8zYjUHx",
           address: {
             "@type": "PostalAddress",
             streetAddress: "247444 5 Sideroad",
@@ -701,6 +705,16 @@ function Footer() {
               className="text-foreground hover:text-brick"
             >
               Instagram · @curranconcrete
+            </a>
+          </div>
+          <div className="mt-1">
+            <a
+              href="https://share.google/jIFAhV0ZUC8zYjUHx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:text-brick"
+            >
+              Find us on Google Maps
             </a>
           </div>
           <div className="mt-3 text-xs text-foreground">
