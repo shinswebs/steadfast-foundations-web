@@ -23,22 +23,47 @@ const logoUrl = logoAsset.url;
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Curran Concrete & Masonry Inc. — Second Generation Craftsmanship" },
+      { title: "Concrete Contractor Mono & Orangeville ON | Curran Concrete" },
       {
         name: "description",
         content:
-          "Family-owned concrete and masonry contractor specializing in gate posts, foundations, flatwork, shop floors, custom masonry, excavation, and grading. Request a free estimate.",
+          "Local concrete contractor near you in Mono, Orangeville & Dufferin County. Foundations, flatwork, shop floors, gate posts, masonry, excavation. Free estimates — (519) 943-4565.",
       },
+      {
+        property: "og:title",
+        content: "Concrete Contractor in Mono & Orangeville, Ontario | Curran Concrete",
+      },
+      {
+        property: "og:description",
+        content:
+          "Second-generation, family-run concrete and masonry contractor serving Mono, Orangeville, Shelburne, Caledon and Dufferin County. Free estimates.",
+      },
+      { property: "og:url", content: "https://curranconcrete.ca/" },
+      { name: "geo.region", content: "CA-ON" },
+      { name: "geo.placename", content: "Mono, Ontario" },
+      { name: "geo.position", content: "43.9333;-80.0667" },
+      { name: "ICBM", content: "43.9333, -80.0667" },
     ],
+    links: [{ rel: "canonical", href: "https://curranconcrete.ca/" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "MasonryContractor",
+          "@type": ["GeneralContractor", "MasonryContractor"],
+          "@id": "https://curranconcrete.ca/#business",
           name: "Curran Concrete & Masonry Inc.",
+          alternateName: "Curran Concrete",
+          description:
+            "Second-generation family concrete and masonry contractor in Mono, Ontario, serving Orangeville, Shelburne, Caledon and Dufferin County with foundations, flatwork, shop floors, gate posts, custom masonry, excavation and grading.",
           telephone: "+1-519-943-4565",
-          url: "https://curranconcrete.com",
+          email: "mattcurran@outlook.com",
+          url: "https://curranconcrete.ca",
+          founder: { "@type": "Person", name: "Matt Curran" },
+          foundingDate: "1979",
+          priceRange: "$$",
+          currenciesAccepted: "CAD",
+          sameAs: ["https://www.instagram.com/curranconcrete"],
           address: {
             "@type": "PostalAddress",
             streetAddress: "247444 5 Sideroad",
@@ -47,29 +72,59 @@ export const Route = createFileRoute("/")({
             postalCode: "L9W 6K8",
             addressCountry: "CA",
           },
-          areaServed: {
-            "@type": "GeoCircle",
-            geoMidpoint: {
-              "@type": "GeoCoordinates",
-              latitude: 43.9333,
-              longitude: -80.0667,
-            },
-            geoRadius: "50000",
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: 43.9333,
+            longitude: -80.0667,
           },
-          serviceType: [
-            "Gate Posts",
-            "Concrete Foundations",
-            "Flatwork",
-            "Shop Floors",
-            "Custom Masonry",
-            "Excavation",
-            "Grading",
-            "Layout & Shooting Grades",
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+              ],
+              opens: "07:00",
+              closes: "18:00",
+            },
           ],
+          areaServed: SERVICE_AREAS.map((city) => ({
+            "@type": "City",
+            name: city,
+          })),
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Concrete & Masonry Services",
+            itemListElement: SERVICES.map((s) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: s.name,
+                description: s.desc,
+                areaServed: "Dufferin County, Ontario",
+              },
+            })),
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         }),
       },
     ],
   }),
+
   component: Index,
 });
 
