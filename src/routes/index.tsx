@@ -20,25 +20,91 @@ const stairs = walkoutAsset.url;
 const sidewalk = trenchAsset.url;
 const logoUrl = logoAsset.url;
 
+const SERVICE_AREAS = [
+  "Mono",
+  "Orangeville",
+  "Shelburne",
+  "Caledon",
+  "Amaranth",
+  "Grand Valley",
+  "Erin",
+  "Alliston",
+  "Bolton",
+  "Dufferin County",
+];
+
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "What areas do you serve?",
+    a: "We're based at 247444 5 Sideroad in Mono, Ontario and work throughout Orangeville, Shelburne, Caledon, Amaranth, Grand Valley, Erin, Alliston, Bolton and the rest of Dufferin County and surrounding areas.",
+  },
+  {
+    q: "How much does a concrete driveway or patio cost in Ontario?",
+    a: "Most residential flatwork in our area falls between roughly $12 and $20 per square foot depending on thickness, reinforcement, finish, excavation and access. We quote every job on site so the number you get is the number you pay — no surprise extras.",
+  },
+  {
+    q: "Do you give free estimates?",
+    a: "Yes. Call (519) 943-4565 or fill out the estimate form on this page and Matt will get back to you, usually the same or next business day, to book a site visit.",
+  },
+  {
+    q: "Are you licensed and insured?",
+    a: "Yes. Curran Concrete & Masonry Inc. is a fully insured Ontario corporation, and we carry WSIB coverage for our crews.",
+  },
+  {
+    q: "When is the best time of year to pour concrete in Ontario?",
+    a: "Late spring through fall is ideal, but with proper mix design, blankets and cold-weather practices we pour into the shoulder seasons as well. Booking early in the season gets you the best scheduling.",
+  },
+  {
+    q: "Do you do commercial and agricultural work?",
+    a: "We do. Along with residential driveways, patios and foundations, we pour shop floors, equipment pads and barn slabs, and handle excavation, grading and layout for farm and light commercial builds.",
+  },
+];
+
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Curran Concrete & Masonry Inc. — Second Generation Craftsmanship" },
+      { title: "Concrete Contractor Mono & Orangeville ON | Curran Concrete" },
       {
         name: "description",
         content:
-          "Family-owned concrete and masonry contractor specializing in gate posts, foundations, flatwork, shop floors, custom masonry, excavation, and grading. Request a free estimate.",
+          "Local concrete contractor near you in Mono, Orangeville & Dufferin County. Foundations, flatwork, shop floors, gate posts, masonry, excavation. Free estimates — (519) 943-4565.",
       },
+      {
+        property: "og:title",
+        content: "Concrete Contractor in Mono & Orangeville, Ontario | Curran Concrete",
+      },
+      {
+        property: "og:description",
+        content:
+          "Second-generation, family-run concrete and masonry contractor serving Mono, Orangeville, Shelburne, Caledon and Dufferin County. Free estimates.",
+      },
+      { property: "og:url", content: "https://curranconcrete.ca/" },
+      { name: "geo.region", content: "CA-ON" },
+      { name: "geo.placename", content: "Mono, Ontario" },
+      { name: "geo.position", content: "43.9333;-80.0667" },
+      { name: "ICBM", content: "43.9333, -80.0667" },
     ],
+    links: [{ rel: "canonical", href: "https://curranconcrete.ca/" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "MasonryContractor",
+          "@type": ["GeneralContractor", "MasonryContractor"],
+          "@id": "https://curranconcrete.ca/#business",
           name: "Curran Concrete & Masonry Inc.",
+          alternateName: "Curran Concrete",
+          description:
+            "Second-generation family concrete and masonry contractor in Mono, Ontario, serving Orangeville, Shelburne, Caledon and Dufferin County with foundations, flatwork, shop floors, gate posts, custom masonry, excavation and grading.",
           telephone: "+1-519-943-4565",
-          url: "https://curranconcrete.com",
+          email: "mattcurran@outlook.com",
+          url: "https://curranconcrete.ca",
+          founder: { "@type": "Person", name: "Matt Curran" },
+          foundingDate: "1979",
+          priceRange: "$$",
+          currenciesAccepted: "CAD",
+          sameAs: ["https://www.instagram.com/curranconcrete"],
           address: {
             "@type": "PostalAddress",
             streetAddress: "247444 5 Sideroad",
@@ -47,29 +113,59 @@ export const Route = createFileRoute("/")({
             postalCode: "L9W 6K8",
             addressCountry: "CA",
           },
-          areaServed: {
-            "@type": "GeoCircle",
-            geoMidpoint: {
-              "@type": "GeoCoordinates",
-              latitude: 43.9333,
-              longitude: -80.0667,
-            },
-            geoRadius: "50000",
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: 43.9333,
+            longitude: -80.0667,
           },
-          serviceType: [
-            "Gate Posts",
-            "Concrete Foundations",
-            "Flatwork",
-            "Shop Floors",
-            "Custom Masonry",
-            "Excavation",
-            "Grading",
-            "Layout & Shooting Grades",
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+              ],
+              opens: "07:00",
+              closes: "18:00",
+            },
           ],
+          areaServed: SERVICE_AREAS.map((city) => ({
+            "@type": "City",
+            name: city,
+          })),
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Concrete & Masonry Services",
+            itemListElement: SERVICES.map((s) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: s.name,
+                description: s.desc,
+                areaServed: "Dufferin County, Ontario",
+              },
+            })),
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         }),
       },
     ],
   }),
+
   component: Index,
 });
 
@@ -105,7 +201,10 @@ function Index() {
         <Services />
         <Legacy />
         <Projects />
+        <ServiceAreas />
+        <Faq />
         <Quote />
+
       </main>
       <Footer />
     </div>
@@ -335,6 +434,77 @@ function Projects() {
   );
 }
 
+function ServiceAreas() {
+  return (
+    <section id="service-areas" className="border-b border-border bg-stone-100/60">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <div className="eyebrow mb-4">Where We Work</div>
+          <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
+            Your local concrete
+            <br />
+            <span className="italic text-brick">contractor in Dufferin County.</span>
+          </h2>
+          <p className="mt-6 text-foreground">
+            We're based at 247444 5 Sideroad in Mono, Ontario — a short drive
+            from most of the towns and concession roads we pour on. If you're
+            searching for a concrete contractor near you in the list below,
+            you're in our backyard.
+          </p>
+          <a
+            href="#quote"
+            className="mt-8 inline-flex items-center justify-center rounded-sm bg-ink px-6 py-3 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep"
+          >
+            Request a Free Estimate
+          </a>
+        </div>
+        <div className="md:col-span-7">
+          <ul className="grid grid-cols-2 gap-px bg-border sm:grid-cols-3">
+            {SERVICE_AREAS.map((city) => (
+              <li
+                key={city}
+                className="bg-background px-5 py-6 text-sm font-medium text-foreground"
+              >
+                {city}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm leading-relaxed text-foreground">
+            Concrete foundations, driveways, patios, sidewalks, shop floors,
+            gate posts, stone masonry, excavation and grading — residential,
+            agricultural and light commercial — throughout Dufferin County,
+            Simcoe County and north Peel.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="border-b border-border">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <div className="eyebrow mb-4">Common Questions</div>
+          <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
+            Straight answers,
+            <br />
+            <span className="italic text-brick">before you call.</span>
+          </h2>
+        </div>
+        <dl className="grid gap-px bg-border md:col-span-8">
+          {FAQS.map((f) => (
+            <div key={f.q} className="bg-background p-7">
+              <dt className="font-serif text-xl text-foreground">{f.q}</dt>
+              <dd className="mt-3 text-sm leading-relaxed text-foreground">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
 
 
 function Quote() {

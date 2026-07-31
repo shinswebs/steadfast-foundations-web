@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://curranconcrete.com/sitemap.xml
+Sitemap: https://curranconcrete.ca/sitemap.xml
