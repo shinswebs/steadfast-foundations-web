@@ -39,10 +39,6 @@ const FAQS: { q: string; a: string }[] = [
     a: "We're based at 247444 5 Sideroad in Mono, Ontario and work throughout Orangeville, Shelburne, Caledon, Amaranth, Grand Valley, Erin, Alliston, Bolton and the rest of Dufferin County and surrounding areas.",
   },
   {
-    q: "How much does a concrete driveway or patio cost in Ontario?",
-    a: "Most residential flatwork in our area falls between roughly $12 and $20 per square foot depending on thickness, reinforcement, finish, excavation and access. We quote every job on site so the number you get is the number you pay — no surprise extras.",
-  },
-  {
     q: "Do you give free estimates?",
     a: "Yes. Call (519) 943-4565 or fill out the estimate form on this page and Matt will get back to you, usually the same or next business day, to book a site visit.",
   },
