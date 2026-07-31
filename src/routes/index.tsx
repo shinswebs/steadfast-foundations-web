@@ -20,6 +20,47 @@ const stairs = walkoutAsset.url;
 const sidewalk = trenchAsset.url;
 const logoUrl = logoAsset.url;
 
+const SERVICE_AREAS = [
+  "Mono",
+  "Orangeville",
+  "Shelburne",
+  "Caledon",
+  "Amaranth",
+  "Grand Valley",
+  "Erin",
+  "Alliston",
+  "Bolton",
+  "Dufferin County",
+];
+
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "What areas do you serve?",
+    a: "We're based at 247444 5 Sideroad in Mono, Ontario and work throughout Orangeville, Shelburne, Caledon, Amaranth, Grand Valley, Erin, Alliston, Bolton and the rest of Dufferin County and surrounding areas.",
+  },
+  {
+    q: "How much does a concrete driveway or patio cost in Ontario?",
+    a: "Most residential flatwork in our area falls between roughly $12 and $20 per square foot depending on thickness, reinforcement, finish, excavation and access. We quote every job on site so the number you get is the number you pay — no surprise extras.",
+  },
+  {
+    q: "Do you give free estimates?",
+    a: "Yes. Call (519) 943-4565 or fill out the estimate form on this page and Matt will get back to you, usually the same or next business day, to book a site visit.",
+  },
+  {
+    q: "Are you licensed and insured?",
+    a: "Yes. Curran Concrete & Masonry Inc. is a fully insured Ontario corporation, and we carry WSIB coverage for our crews.",
+  },
+  {
+    q: "When is the best time of year to pour concrete in Ontario?",
+    a: "Late spring through fall is ideal, but with proper mix design, blankets and cold-weather practices we pour into the shoulder seasons as well. Booking early in the season gets you the best scheduling.",
+  },
+  {
+    q: "Do you do commercial and agricultural work?",
+    a: "We do. Along with residential driveways, patios and foundations, we pour shop floors, equipment pads and barn slabs, and handle excavation, grading and layout for farm and light commercial builds.",
+  },
+];
+
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
