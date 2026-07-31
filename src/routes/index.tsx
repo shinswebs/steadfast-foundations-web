@@ -74,13 +74,12 @@ export const Route = createFileRoute("/")({
 });
 
 const SERVICES = [
-  { name: "Gate Posts", desc: "Solid, plumb posts set deep below frost — built to carry a gate for decades without shifting." },
   { name: "Concrete Foundations", desc: "Footings, stem walls, and full foundations engineered for the long haul." },
   { name: "Flatwork", desc: "Sidewalks, patios, and pads poured flat, finished clean, and built to outlast the freeze-thaw." },
   { name: "Shop Floors", desc: "Reinforced slabs for shops, garages, and equipment bays — finished to spec and ready for hard use." },
-  { name: "Custom Masonry", desc: "Brick, block, stone veneer, chimneys, and fire features by experienced hands." },
-  
   { name: "Excavation", desc: "Site prep, digging footings, and trenching done clean and to grade — ready for the next trade." },
+  { name: "Gate Posts", desc: "Solid, plumb posts set deep below frost — built to carry a gate for decades without shifting." },
+  { name: "Custom Masonry", desc: "Brick, block, stone veneer, chimneys, and fire features by experienced hands." },
   { name: "Grading", desc: "Rough and finish grading that drains water away from the build and sets up a solid base." },
   { name: "Layout & Shooting Grades", desc: "String lines, batter boards, and laser-shot elevations so every pour lands square, level, and on target." },
 ];
