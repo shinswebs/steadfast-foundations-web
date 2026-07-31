@@ -78,11 +78,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Curran Concrete & Masonry Inc." },
-      {
-        name: "description",
-        content:
-          "Family-owned concrete and masonry contractor. Three generations of driveways, patios, foundations, and stonework built to last.",
-      },
       { property: "og:title", content: "Curran Concrete & Masonry Inc." },
       { name: "twitter:title", content: "Curran Concrete & Masonry Inc." },
       { name: "description", content: "Family-owned and trusted concrete experts serving Mono, Ontario & surrounding areas. Quality driveways, patios, and foundations built to last." },
@@ -109,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Curran Concrete & Masonry Inc.",
-          url: "https://curranconcrete.com",
+          url: "https://curranconcrete.ca",
           description:
             "Family-owned concrete and masonry contractor serving Mono, Ontario and surrounding areas.",
         }),
