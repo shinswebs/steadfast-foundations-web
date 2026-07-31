@@ -707,6 +707,16 @@ function Footer() {
               Instagram · @curranconcrete
             </a>
           </div>
+          <div className="mt-1">
+            <a
+              href="https://share.google/jIFAhV0ZUC8zYjUHx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:text-brick"
+            >
+              Find us on Google Maps
+            </a>
+          </div>
           <div className="mt-3 text-xs text-foreground">
             Serving Mono, Orangeville, Caledon, Shelburne &amp; surrounding areas
           </div>
