@@ -11,6 +11,10 @@ import { loadEnv } from "vite";
 const serverEnv = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
 Object.assign(process.env, serverEnv);
 
+// On a github.io address the site lives in a sub-folder (/repository-name/); on the custom
+// domain it lives at the root. The publish workflow passes the right value as BASE_PATH.
+const basePath = (process.env.BASE_PATH ?? "").replace(/\/+$/, "");
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
@@ -21,6 +25,7 @@ export default defineConfig({
     prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
   vite: {
+    base: `${basePath}/`,
     resolve: {
       alias: {
         "entities/lib/decode.js": path.resolve(
