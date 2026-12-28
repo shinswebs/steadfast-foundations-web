@@ -6,10 +6,10 @@ Curran Concrete & Masonry Inc. is a second-generation, family-run contractor bui
 
 ## Pages
 
-- [Home](/): Overview of services, company story, completed project gallery, and a free estimate request form.
+- [Home](/): Overview of services, company story, completed project gallery, and contact details for a free estimate.
 - [Services](/#services): Gate posts, concrete foundations, flatwork, shop floors, custom masonry, excavation, grading, and layout services.
 - [Our Story](/#our-story): Background on the Curran family trade and the company’s foundation in concrete and masonry.
 - [Service Areas](/#service-areas): Towns and counties served, including Mono, Orangeville, Shelburne, Caledon, Amaranth, Grand Valley, Erin, Alliston and Bolton.
 - [FAQ](/#faq): Common questions about cost, estimates, insurance, scheduling and commercial work.
 - [Projects](/#projects): Photo gallery of completed concrete and masonry work.
-- [Request Estimate](/#quote): Contact form to request a free quote for concrete or masonry work.
+- [Request Estimate](/#quote): Phone and email to request a free quote for concrete or masonry work.

@@ -1,24 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useState, type FormEvent } from "react";
-import { submitQuote } from "@/lib/quote-submit.functions";
-import heroAsset from "@/assets/hero-garage-slab.jpg.asset.json";
-import drivewayAsset from "@/assets/curran-driveway-broom.jpg.asset.json";
-import patioAsset from "@/assets/curran-flagstone-patio.jpg.asset.json";
-import pillarAsset from "@/assets/curran-stone-gateposts.jpg.asset.json";
-import foundationAsset from "@/assets/curran-foundation-walls.jpg.asset.json";
-import walkoutAsset from "@/assets/curran-walkout-entry.jpg.asset.json";
-import trenchAsset from "@/assets/curran-trenching.jpg.asset.json";
-import logoAsset from "@/assets/curran-logo-footer.png.asset.json";
-
-const heroImg = heroAsset.url;
-const driveway = drivewayAsset.url;
-const patio = patioAsset.url;
-const wall = pillarAsset.url;
-const foundation = foundationAsset.url;
-const stairs = walkoutAsset.url;
-const sidewalk = trenchAsset.url;
-const logoUrl = logoAsset.url;
+import heroImg from "@/assets/hero-garage-slab.jpg";
+import driveway from "@/assets/curran-driveway-broom.jpg";
+import patio from "@/assets/curran-flagstone-patio.jpg";
+import wall from "@/assets/curran-stone-gateposts.jpg";
+import foundation from "@/assets/curran-foundation-walls.jpg";
+import stairs from "@/assets/curran-walkout-entry.jpg";
+import sidewalk from "@/assets/curran-trenching.jpg";
+import logoUrl from "@/assets/curran-logo-footer.png";
 
 const SERVICE_AREAS = [
   "Mono",
@@ -40,7 +28,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Do you give free estimates?",
-    a: "Yes. Call (519) 943-4565 or fill out the estimate form on this page and Matt will get back to you, usually the same or next business day, to book a site visit.",
+    a: "Yes. Call (519) 943-4565 or email mattcurran@outlook.com and Matt will get back to you, usually the same or next business day, to book a site visit.",
   },
   {
     q: "Are you licensed and insured?",
@@ -508,52 +496,10 @@ function Faq() {
 
 
 function Quote() {
-  const [sent, setSent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const submit = useServerFn(submitQuote);
-
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setError(null);
-    const fd = new FormData(e.currentTarget);
-    const payload = {
-      name: String(fd.get("name") ?? ""),
-      email: String(fd.get("email") ?? ""),
-      phone: String(fd.get("phone") ?? ""),
-      description: String(fd.get("description") ?? ""),
-    };
-    setSubmitting(true);
-    try {
-      await submit({ data: payload });
-      setSent(true);
-    } catch (err) {
-      console.error(err);
-      setError("Something went wrong. Please call (519) 943-4565.");
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  if (sent) {
-    return (
-      <section id="quote" className="border-b border-border bg-ink text-stone-50">
-        <div className="mx-auto max-w-2xl px-6 py-32 text-center">
-          <div className="eyebrow mb-4 text-brick">Request Received</div>
-          <h2 className="font-serif text-4xl md:text-5xl">Thank you.</h2>
-          <p className="mt-6 text-stone-200">
-            We've got your request. A Curran will call you within one business
-            day to talk through the project and set a time to come out.
-          </p>
-        </div>
-      </section>
-    );
-  }
-
   return (
     <section id="quote" className="border-b border-border bg-ink text-stone-50">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-5">
           <div className="eyebrow mb-4 text-brick">Free Estimate</div>
           <h2 className="font-serif text-4xl leading-tight md:text-5xl">
             Tell us about
@@ -561,108 +507,59 @@ function Quote() {
             your project.
           </h2>
           <p className="mt-6 text-stone-100">
-            Fill out what you can. We'll follow up within one business day to
-            schedule a site visit. No pressure, no hard sell.
+            Call or email Matt directly. We'll set a time to come out and look
+            at the job. No pressure, no hard sell.
           </p>
-          <dl className="hairline mt-10 space-y-4 border-stone-200/20 pt-8 text-sm">
+        </div>
+
+        <div className="md:col-span-7">
+          <dl className="space-y-8 border-t border-stone-200/20 pt-8">
             <div>
-              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Call</dt>
-              <dd className="mt-1 font-serif text-xl">(519) 943-4565</dd>
+              <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Call or text</dt>
+              <dd className="mt-2">
+                <a
+                  href="tel:+15199434565"
+                  className="font-serif text-4xl transition-colors hover:text-brick md:text-5xl"
+                >
+                  (519) 943-4565
+                </a>
+              </dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Email</dt>
-              <dd className="mt-1">mattcurran@outlook.com</dd>
+              <dd className="mt-2">
+                <a
+                  href="mailto:mattcurran@outlook.com?subject=Estimate%20request"
+                  className="break-all font-serif text-2xl transition-colors hover:text-brick md:text-3xl"
+                >
+                  mattcurran@outlook.com
+                </a>
+              </dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-[0.15em] text-stone-200">Hours</dt>
-              <dd className="mt-1">Mon – Fri · 7am – 5pm</dd>
+              <dd className="mt-2">Mon – Fri · 7am – 5pm</dd>
             </div>
           </dl>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <a
+              href="tel:+15199434565"
+              className="rounded-sm bg-brick px-8 py-4 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep"
+            >
+              Call Now
+            </a>
+            <a
+              href="mailto:mattcurran@outlook.com?subject=Estimate%20request"
+              className="rounded-sm border border-stone-200/40 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:border-brick hover:text-brick"
+            >
+              Send an Email
+            </a>
+          </div>
         </div>
-
-        <form onSubmit={onSubmit} className="space-y-10 md:col-span-8">
-          <Fieldset legend="Contact Information">
-            <div className="grid gap-5 md:grid-cols-2">
-              <Field label="Full Name" name="name" required />
-              <Field label="Phone Number" name="phone" type="tel" required />
-              <div className="md:col-span-2">
-                <Field label="Email Address" name="email" type="email" required />
-              </div>
-            </div>
-          </Fieldset>
-
-          <Fieldset legend="Project Details">
-            <Label htmlFor="desc">Briefly describe your project</Label>
-            <textarea
-              id="desc"
-              name="description"
-              rows={4}
-              required
-              className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200 focus:border-brick"
-              placeholder="Size, condition, access, anything that helps us understand what you need…"
-            />
-          </Fieldset>
-
-          {error && (
-            <p className="text-sm text-brick" role="alert">{error}</p>
-          )}
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-sm bg-brick px-6 py-4 text-sm font-semibold uppercase tracking-wider text-stone-50 transition-colors hover:bg-brick-deep disabled:opacity-60 md:w-auto md:px-12"
-          >
-            {submitting ? "Sending…" : "Send Request"}
-          </button>
-        </form>
       </div>
     </section>
   );
 }
-
-function Fieldset({ legend, children }: { legend: string; children: React.ReactNode }) {
-  return (
-    <fieldset className="border-t border-stone-200/20 pt-8">
-      <legend className="-mt-[1.6rem] bg-ink pr-4 font-serif text-xl text-stone-50">
-        {legend}
-      </legend>
-      {children}
-    </fieldset>
-  );
-}
-
-function Label({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
-  return (
-    <label htmlFor={htmlFor} className="text-xs uppercase tracking-[0.15em] text-stone-200">
-      {children}
-    </label>
-  );
-}
-
-function Field({
-  label,
-  name,
-  type = "text",
-  required,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  required?: boolean;
-}) {
-  return (
-    <div>
-      <Label htmlFor={name}>{label}</Label>
-      <input
-        id={name}
-        name={name}
-        type={type}
-        required={required}
-        className="mt-2 w-full rounded-sm border border-stone-200/20 bg-stone-50/5 px-4 py-3 text-sm text-stone-50 outline-none transition-colors placeholder:text-stone-200 focus:border-brick"
-      />
-    </div>
-  );
-}
-
 
 function Footer() {
   return (
