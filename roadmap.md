@@ -4,6 +4,7 @@
 - [x] Remove the quote form (keep phone and email contact)
 - [x] Remove Lovable email, Airtable and database wiring
 - [x] Verify build and the page in the browser
-- [ ] Owner: connect GitHub (Project settings -> Git), create free Cloudflare project from the repo, test temporary address
-- [ ] Owner: switch DNS for curranconcrete.ca / .com to the new host, then remove domains from Lovable
+- [x] Convert the site to static pages for GitHub Pages (prerendered home page, static sitemap, 404 page, automatic publish workflow)
+- [ ] Owner: make the GitHub repository public, then set Settings -> Pages -> Source to "GitHub Actions" and test the temporary github.io address
+- [ ] Owner: add curranconcrete.ca as the custom domain in GitHub Pages and switch DNS at Web Hosting Canada; forward curranconcrete.com to .ca at the registrar; then remove the domains from Lovable
 - [ ] Owner: remove notify.curranconcrete.com DNS records, remove Lovable Cloud, downgrade plan
