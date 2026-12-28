@@ -6,5 +6,6 @@
 - [x] Verify build and the page in the browser
 - [x] Convert the site to static pages for GitHub Pages (prerendered home page, static sitemap, 404 page, automatic publish workflow)
 - [ ] Owner: make the GitHub repository public, then set Settings -> Pages -> Source to "GitHub Actions" and test the temporary github.io address
-- [ ] Owner: add curranconcrete.ca as the custom domain in GitHub Pages and switch DNS at Web Hosting Canada; forward curranconcrete.com to .ca at the registrar; then remove the domains from Lovable
+- [x] Owner: add curranconcrete.ca as the custom domain in GitHub Pages and switch DNS at Web Hosting Canada
+- [ ] Owner: disconnect curranconcrete.com from Lovable (More -> Domains -> ... -> Disconnect), then decide whether to stop its auto-renew
 - [ ] Owner: remove notify.curranconcrete.com DNS records, remove Lovable Cloud, downgrade plan
